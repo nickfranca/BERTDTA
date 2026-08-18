@@ -1,0 +1,4 @@
+.venv/
+.git/
+embeddings/
+kiba_raw/

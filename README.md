@@ -48,16 +48,42 @@ python generate_kiba_embeddings.py
 | `drug_ids.json` / `protein_ids.json` | mapeamento índice da matriz → ID original do KIBA |
 | `drug_smiles.json` / `protein_sequences.json` | textos originais, para inspeção e legendas nos plots |
 
+## Redução de dimensionalidade (`reduce_dimensionality.py`)
+
+Pipeline de análise exploratória sobre os embeddings salvos em `./embeddings/`:
+fármacos e proteínas são processados **separadamente** (espaços de embedding
+diferentes, não comparáveis diretamente).
+
+Para cada entidade:
+1. **PCA** sobre o embedding bruto (768d/1024d) — até 50 componentes.
+   Serve como sanity check linear (scree plot da variância explicada) e,
+   principalmente, como pré-processamento (denoising + redução de custo)
+   antes do UMAP/t-SNE — prática recomendada pela própria documentação do
+   UMAP e comum em pipelines de single-cell (Kobak & Berens, 2019).
+2. **UMAP** sobre os componentes principais → embedding 2D principal.
+3. **t-SNE** sobre os componentes principais → embedding 2D de comparação,
+   para checar se a estrutura observada no UMAP é consistente entre métodos
+   (van der Maaten & Hinton, 2008; McInnes et al., 2018).
+
+```bash
+pip install -r requirements.txt
+python reduce_dimensionality.py
+```
+
+Saídas em `./embeddings/reduced/`: `{entity}_pca.npy`, `{entity}_pca_variance.png`,
+`{entity}_umap.npy`/`.png`, `{entity}_tsne.npy`/`.png`.
+
+`n_neighbors` (UMAP) e `perplexity` (t-SNE) são menores para proteínas
+(229 amostras no KIBA) do que para fármacos, para não colapsar a estrutura
+local em um único blob — ver `ENTITY_CONFIG` no script.
+
 ## Próximos passos sugeridos
 
-1. **Sanity check**: plot rápido com PCA (2D) dos embeddings de fármacos e
-   proteínas separadamente, só para ver se há alguma estrutura visível
-   (clusters, outliers) antes de seguir.
-2. **Visualização mais rica**: t-SNE ou UMAP sobre os mesmos embeddings,
-   colorindo por alguma propriedade conhecida (ex: família de proteína,
-   peso molecular do fármaco) — é o material natural para o capítulo de
-   "análise exploratória" do TCC.
-3. Só depois disso: montar o dataset de pares (fármaco, proteína, score Y),
+1. Colorir os plots de UMAP/t-SNE por alguma propriedade conhecida (ex:
+   família de proteína, peso molecular do fármaco), para investigar se a
+   estrutura latente reflete algo interpretável — ótimo material para o
+   capítulo de "análise exploratória" do TCC.
+2. Montar o dataset de pares (fármaco, proteína, score Y),
    juntando os embeddings pelos IDs, para treinar o modelo de predição
    (essa é a arquitetura Multi-Trans/DTI Learning do MREDTA — mas você
    pode simplificar para uma cabeça de regressão simples no início e

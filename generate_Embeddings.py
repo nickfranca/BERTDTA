@@ -29,9 +29,7 @@ import torch
 from tqdm import tqdm
 from transformers import AutoTokenizer, AutoModel, BertTokenizer, BertModel
 
-# ------------------------------------------------------------------
-# 0. Configuracoes gerais
-# ------------------------------------------------------------------
+
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Usando dispositivo: {DEVICE}")
 
@@ -47,9 +45,6 @@ MAX_LEN_DRUG = 128      # SMILES do KIBA sao curtos, 128 tokens sobra folga
 MAX_LEN_PROTEIN = 1000  # sequencias de proteina podem ser longas -> truncar
 BATCH_SIZE = 16         # reduza se faltar memoria de GPU
 
-# ------------------------------------------------------------------
-# 1. Baixar dados brutos do KIBA (repositorio original DeepDTA)
-# ------------------------------------------------------------------
 BASE_URL = "https://raw.githubusercontent.com/hkmztrk/DeepDTA/master/data/kiba/"
 FILES = ["ligands_can.txt", "proteins.txt"]
 
@@ -72,9 +67,6 @@ def load_kiba_raw():
     return ligands, proteins
 
 
-# ------------------------------------------------------------------
-# 2. Pre-processamento especifico de cada modelo
-# ------------------------------------------------------------------
 def preprocess_protein_sequence(seq: str) -> str:
     """
     ProtBERT foi treinado esperando:
@@ -87,9 +79,6 @@ def preprocess_protein_sequence(seq: str) -> str:
     return " ".join(list(seq))
 
 
-# ------------------------------------------------------------------
-# 3. Extracao de embeddings (mean pooling sobre a ultima hidden layer)
-# ------------------------------------------------------------------
 @torch.no_grad()
 def embed_batch(texts, tokenizer, model, max_len):
     encoded = tokenizer(
@@ -128,9 +117,7 @@ def generate_embeddings(id_to_text, tokenizer, model, max_len, preprocess_fn=Non
     return ids, embeddings
 
 
-# ------------------------------------------------------------------
-# 4. Pipeline principal
-# ------------------------------------------------------------------
+
 def main():
     download_kiba_files()
     ligands, proteins = load_kiba_raw()
@@ -142,7 +129,7 @@ def main():
     with open(os.path.join(OUT_DIR, "protein_sequences.json"), "w") as f:
         json.dump(proteins, f)
 
-    # --------------------- ChemBERTa (farmacos) ---------------------
+    # ChemBERTa 
     print("\nCarregando ChemBERTa...")
     drug_tokenizer = AutoTokenizer.from_pretrained(CHEMBERTA_MODEL)
     drug_model = AutoModel.from_pretrained(CHEMBERTA_MODEL).to(DEVICE).eval()
@@ -161,7 +148,7 @@ def main():
     del drug_model
     torch.cuda.empty_cache()
 
-    # --------------------- ProtBERT (proteinas) ---------------------
+    # ProtBERT (proteinas) 
     print("\nCarregando ProtBERT...")
     # BertTokenizer (em vez de AutoTokenizer) evita a logica de
     # auto-deteccao/conversao que depende do sentencepiece e que tem
