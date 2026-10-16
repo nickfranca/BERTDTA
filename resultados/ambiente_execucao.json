@@ -1,0 +1,98 @@
+{
+  "data_execucao": "2026-10-15 19:57:28",
+  "hardware": {
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+    "nucleos_fisicos": 4,
+    "nucleos_logicos": 8,
+    "ram_total_gb": 15.3,
+    "gpu": null,
+    "disco_total_gb": 1006.9,
+    "observacao": "campo cpu corrigido depois da execucao (bug do platform.processor)"
+  },
+  "software": {
+    "sistema": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.15.0",
+    "dispositivo": "cpu",
+    "threads_torch": 4,
+    "batch_size": 16
+  },
+  "tempo_total_s": 1836.8,
+  "etapas": {
+    "carregar dados": {
+      "duracao_s": 0.0
+    },
+    "carregar ChemBERTa": {
+      "duracao_s": 0.4
+    },
+    "embeddings fármacos": {
+      "duracao_s": 91.2,
+      "cpu_processo_media_pct": 49.7,
+      "cpu_processo_pico_pct": 50.7,
+      "ram_processo_pico_mb": 1110.7,
+      "ram_sistema_pico_mb": 2271.3
+    },
+    "carregar ProtBERT": {
+      "duracao_s": 3.7,
+      "cpu_processo_media_pct": 18.4,
+      "cpu_processo_pico_pct": 48.4,
+      "ram_processo_pico_mb": 2496.7,
+      "ram_sistema_pico_mb": 3470.9
+    },
+    "embeddings proteínas": {
+      "duracao_s": 1741.5,
+      "cpu_processo_media_pct": 49.7,
+      "cpu_processo_pico_pct": 51.0,
+      "ram_processo_pico_mb": 3212.3,
+      "ram_sistema_pico_mb": 4643.1
+    },
+    "salvar": {
+      "duracao_s": 0.0
+    }
+  },
+  "geral": {
+    "cpu_processo_media_pct": 49.6,
+    "ram_processo_pico_mb": 3212.3,
+    "ram_sistema_pico_mb": 4643.1
+  },
+  "memoria_video": {
+    "chemberta": null,
+    "protbert": null,
+    "observacao": "sem GPU CUDA nesta maquina: tudo rodou em CPU"
+  },
+  "armazenamento_bytes": {
+    "drug_embeddings.npy": 6485120,
+    "protein_embeddings.npy": 938112,
+    "ids_json": 37186,
+    "pasta_embeddings_original_completa": 10178414,
+    "dados_brutos_kiba_raw": 4652373,
+    "modelo_chemberta_cache": 357625759,
+    "modelo_protbert_cache": 3368057893
+  },
+  "shapes": {
+    "drug": [
+      2111,
+      768
+    ],
+    "protein": [
+      229,
+      1024
+    ],
+    "dtype": "float32"
+  },
+  "reprodutibilidade": {
+    "drug": {
+      "mesmo_shape": true,
+      "max_diferenca_absoluta": 0.0,
+      "cosseno_minimo": 0.9999998807907104,
+      "cosseno_medio": 1.0
+    },
+    "protein": {
+      "mesmo_shape": true,
+      "max_diferenca_absoluta": 0.0,
+      "cosseno_minimo": 0.9999998807907104,
+      "cosseno_medio": 1.0
+    }
+  }
+}

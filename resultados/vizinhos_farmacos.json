@@ -1,0 +1,547 @@
+{
+  "visao_geral": {
+    "n_farmacos": 2111,
+    "n_smiles_distintos": 2068,
+    "n_pares_smiles_identicos": 75,
+    "cosseno_minimo_entre_smiles_identicos": 0.9999993443489075,
+    "cosseno_todos_pares": {
+      "media": 0.8945,
+      "mediana": 0.9127,
+      "minimo": 0.1792
+    },
+    "tanimoto_medio_vizinho_mais_proximo": 0.518,
+    "tanimoto_medio_pares_aleatorios": 0.121,
+    "n_com_nome_chembl": 133,
+    "perfil_afinidade_referencia": {
+      "mediana_r_vizinho_mais_proximo": 0.698,
+      "n_vizinhos_com_medidas_suficientes": 1487,
+      "mediana_r_pares_aleatorios": 0.144,
+      "n_pares_aleatorios": 1820
+    }
+  },
+  "par_mais_proximo": {
+    "motivo": "par mais proximo do dataset com SMILES diferentes",
+    "a": {
+      "id": "CHEMBL1974254",
+      "nome": null,
+      "smiles": "CCOC1=CC=C(C=C1)NC(=O)NC2=CC=C(C=C2)C3=CSC4=C3C(=NC=C4C5=CN(N=C5)C)N",
+      "info": {
+        "chembl_id": "CHEMBL1974254",
+        "pubchem_cid": 49830362,
+        "pubchem": {
+          "CID": 49830362,
+          "MolecularFormula": "C26H24N6O2S",
+          "MolecularWeight": "484.6",
+          "IUPACName": "1-[4-[4-amino-7-(1-methylpyrazol-4-yl)thieno[3,2-c]pyridin-3-yl]phenyl]-3-(4-ethoxyphenyl)urea",
+          "XLogP": 4,
+          "TPSA": 135,
+          "HBondDonorCount": 3,
+          "HBondAcceptorCount": 6,
+          "Title": "1-[4-[4-Amino-7-(1-methylpyrazol-4-yl)thieno[3,2-c]pyridin-3-yl]phenyl]-3-(4-ethoxyphenyl)urea"
+        },
+        "pubchem_descricoes": [],
+        "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/49830362",
+        "chembl_alvos_pchembl_6+": {
+          "Vascular endothelial growth factor receptor 1": 9.6,
+          "Tyrosine-protein kinase ABL1": 9.2,
+          "Tyrosine-protein kinase Lck": 8.8,
+          "Macrophage colony-stimulating factor 1 receptor": 8.6,
+          "NT-3 growth factor receptor": 8.6,
+          "Vascular endothelial growth factor receptor 2": 8.4,
+          "Tyrosine-protein kinase Blk": 8.3,
+          "Tyrosine-protein kinase Lyn": 8.2,
+          "Mast/stem cell growth factor receptor Kit": 8.1,
+          "Aurora kinase A": 8.0,
+          "Tyrosine-protein kinase Fyn": 7.9,
+          "Tyrosine-protein kinase receptor UFO": 7.8,
+          "Proto-oncogene tyrosine-protein kinase Src": 7.8,
+          "Tyrosine-protein kinase Fer": 7.7,
+          "Serine/threonine-protein kinase 3": 7.5,
+          "Fibroblast growth factor receptor 1": 7.5,
+          "Hepatocyte growth factor receptor": 7.5,
+          "Tyrosine-protein kinase FRK": 7.3,
+          "Mitogen-activated protein kinase kinase kinase kinase 4": 7.2,
+          "High affinity nerve growth factor receptor": 7.2,
+          "Tyrosine-protein kinase BTK": 7.1,
+          "Serine/threonine-protein kinase PLK4": 6.9,
+          "BDNF/NT-3 growth factors receptor": 6.9,
+          "Mitogen-activated protein kinase kinase kinase kinase 2": 6.8,
+          "Tyrosine-protein kinase SYK": 6.7,
+          "Misshapen-like kinase 1": 6.7,
+          "Ribosomal protein S6 kinase beta-1": 6.6,
+          "Homeodomain-interacting protein kinase 4": 6.6,
+          "Insulin receptor": 6.5,
+          "Ribosomal protein S6 kinase alpha-5": 6.4,
+          "Rho-associated protein kinase 1": 6.4,
+          "STE20-like serine/threonine-protein kinase": 6.4,
+          "Tyrosine-protein kinase Fes/Fps": 6.3,
+          "Ephrin type-A receptor 2": 6.1,
+          "cAMP-dependent protein kinase catalytic subunit PRKX": 6.0,
+          "Death-associated protein kinase 3": 6.0,
+          "Protein-tyrosine kinase 2-beta": 6.0
+        },
+        "chembl_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1974254/"
+      }
+    },
+    "b": {
+      "id": "CHEMBL1982466",
+      "nome": null,
+      "smiles": "CC1=CC=C(C=C1)NC(=O)NC2=CC=C(C=C2)C3=CSC4=C3C(=NC=C4C5=CN(N=C5)C)N",
+      "info": {
+        "chembl_id": "CHEMBL1982466",
+        "pubchem_cid": 49830351,
+        "pubchem": {
+          "CID": 49830351,
+          "MolecularFormula": "C25H22N6OS",
+          "MolecularWeight": "454.5",
+          "IUPACName": "1-[4-[4-amino-7-(1-methylpyrazol-4-yl)thieno[3,2-c]pyridin-3-yl]phenyl]-3-(4-methylphenyl)urea",
+          "XLogP": 4,
+          "TPSA": 126,
+          "HBondDonorCount": 3,
+          "HBondAcceptorCount": 5,
+          "Title": "1-[4-[4-Amino-7-(1-methylpyrazol-4-yl)thieno[3,2-c]pyridin-3-yl]phenyl]-3-(4-methylphenyl)urea"
+        },
+        "pubchem_descricoes": [],
+        "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/49830351",
+        "chembl_alvos_pchembl_6+": {
+          "Vascular endothelial growth factor receptor 1": 9.2,
+          "Tyrosine-protein kinase Lyn": 8.7,
+          "Tyrosine-protein kinase Blk": 8.7,
+          "Tyrosine-protein kinase ABL1": 8.6,
+          "Proto-oncogene tyrosine-protein kinase receptor Ret": 8.5,
+          "Vascular endothelial growth factor receptor 2": 8.4,
+          "Proto-oncogene tyrosine-protein kinase ROS": 8.4,
+          "Vascular endothelial growth factor receptor 3": 8.4,
+          "Tyrosine-protein kinase FRK": 8.3,
+          "Tyrosine-protein kinase Fyn": 8.3,
+          "Tyrosine-protein kinase receptor UFO": 8.2,
+          "Macrophage colony-stimulating factor 1 receptor": 8.1,
+          "Mast/stem cell growth factor receptor Kit": 8.1,
+          "Aurora kinase A": 8.0,
+          "Homeodomain-interacting protein kinase 4": 8.0,
+          "High affinity nerve growth factor receptor": 7.9,
+          "STE20-like serine/threonine-protein kinase": 7.8,
+          "Mitogen-activated protein kinase kinase kinase kinase 2": 7.7,
+          "Serine/threonine-protein kinase PLK4": 7.6,
+          "Proto-oncogene tyrosine-protein kinase Src": 7.6,
+          "BDNF/NT-3 growth factors receptor": 7.6,
+          "Serine/threonine-protein kinase 3": 7.5,
+          "Ribosomal protein S6 kinase beta-1": 7.4,
+          "Mitogen-activated protein kinase kinase kinase kinase 4": 7.3,
+          "Fibroblast growth factor receptor 1": 7.3,
+          "Tyrosine-protein kinase ITK/TSK": 7.3,
+          "Aurora kinase B": 7.3,
+          "Hepatocyte growth factor receptor": 7.1,
+          "Serine/threonine-protein kinase Nek2": 7.1,
+          "Rho-associated protein kinase 2": 7.0,
+          "Rho-associated protein kinase 1": 7.0,
+          "Tyrosine-protein kinase Fer": 6.5,
+          "Homeodomain-interacting protein kinase 2": 6.4,
+          "ALK tyrosine kinase receptor": 6.3,
+          "Fibroblast growth factor receptor 3": 6.3,
+          "Misshapen-like kinase 1": 6.1,
+          "Insulin receptor": 6.0
+        },
+        "chembl_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1982466/"
+      }
+    },
+    "cosseno": 0.99998,
+    "posicao_de_b_entre_vizinhos_de_a": 1,
+    "posicao_de_a_entre_vizinhos_de_b": 1,
+    "tanimoto_morgan": 0.79,
+    "perfil_afinidade_kiba": {
+      "n_medidas_em_comum": 112,
+      "pearson_r": 0.869
+    }
+  },
+  "vizinhos_mutuos_nomeados": [
+    {
+      "motivo": "vizinhos mais proximos mutuos, ambos com nome",
+      "a": {
+        "id": "CHEMBL483531",
+        "nome": "ALTENUSIN",
+        "smiles": "CC1=CC(=C(C=C1C2=CC(=CC(=C2C(=O)O)O)OC)O)O"
+      },
+      "b": {
+        "id": "CHEMBL483532",
+        "nome": "DESMETHYLALTENUSIN",
+        "smiles": "CC1=CC(=C(C=C1C2=CC(=CC(=C2C(=O)O)O)O)O)O"
+      },
+      "cosseno": 0.99295,
+      "posicao_de_b_entre_vizinhos_de_a": 1,
+      "posicao_de_a_entre_vizinhos_de_b": 1,
+      "tanimoto_morgan": 0.714,
+      "perfil_afinidade_kiba": {
+        "n_medidas_em_comum": 23,
+        "pearson_r": 0.793
+      }
+    },
+    {
+      "motivo": "vizinhos mais proximos mutuos, ambos com nome",
+      "a": {
+        "id": "CHEMBL296586",
+        "nome": "KENPAULLONE",
+        "smiles": "C1C2=C(C3=CC=CC=C3NC1=O)NC4=C2C=C(C=C4)Br"
+      },
+      "b": {
+        "id": "CHEMBL336961",
+        "nome": "AZAKENPAULLONE",
+        "smiles": "C1C2=C(C3=C(C=CC=N3)NC1=O)NC4=C2C=C(C=C4)Br"
+      },
+      "cosseno": 0.98735,
+      "posicao_de_b_entre_vizinhos_de_a": 1,
+      "posicao_de_a_entre_vizinhos_de_b": 1,
+      "tanimoto_morgan": 0.673,
+      "perfil_afinidade_kiba": {
+        "n_medidas_em_comum": 80,
+        "pearson_r": 0.832
+      }
+    },
+    {
+      "motivo": "vizinhos mais proximos mutuos, ambos com nome",
+      "a": {
+        "id": "CHEMBL23327",
+        "nome": "PURVALANOLA",
+        "smiles": "CC(C)C(CO)NC1=NC2=C(C(=N1)NC3=CC(=CC=C3)Cl)N=CN2C(C)C"
+      },
+      "b": {
+        "id": "CHEMBL23254",
+        "nome": "PURVALANOL B",
+        "smiles": "CC(C)C(CO)NC1=NC2=C(C(=N1)NC3=CC(=C(C=C3)C(=O)O)Cl)N=CN2C(C)C"
+      },
+      "cosseno": 0.98613,
+      "posicao_de_b_entre_vizinhos_de_a": 1,
+      "posicao_de_a_entre_vizinhos_de_b": 1,
+      "tanimoto_morgan": 0.708,
+      "perfil_afinidade_kiba": {
+        "n_medidas_em_comum": 17,
+        "pearson_r": 0.913
+      }
+    },
+    {
+      "motivo": "vizinhos mais proximos mutuos, ambos com nome",
+      "a": {
+        "id": "CHEMBL466154",
+        "nome": "NORLICHEXANTHONE",
+        "smiles": "CC1=CC(=CC2=C1C(=O)C3=C(C=C(C=C3O2)O)O)O"
+      },
+      "b": {
+        "id": "CHEMBL50",
+        "nome": "QUERCETIN",
+        "smiles": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O"
+      },
+      "cosseno": 0.97863,
+      "posicao_de_b_entre_vizinhos_de_a": 1,
+      "posicao_de_a_entre_vizinhos_de_b": 1,
+      "tanimoto_morgan": 0.476,
+      "perfil_afinidade_kiba": {
+        "n_medidas_em_comum": 3,
+        "pearson_r": null
+      }
+    },
+    {
+      "motivo": "vizinhos mais proximos mutuos, ambos com nome",
+      "a": {
+        "id": "CHEMBL1222044",
+        "nome": "CYCLAPOLIN 1",
+        "smiles": "C1=C(C=C2C(=C1[N+](=O)[O-])SC(=[N+]2[O-])C(=O)N)SC(F)(F)F"
+      },
+      "b": {
+        "id": "CHEMBL476124",
+        "nome": "CYCLAPOLIN 9",
+        "smiles": "C1=C(C=C(C2=C1[N+](=C(S2)C(=O)N)[O-])[N+](=O)[O-])C(F)(F)F"
+      },
+      "cosseno": 0.92374,
+      "posicao_de_b_entre_vizinhos_de_a": 1,
+      "posicao_de_a_entre_vizinhos_de_b": 1,
+      "tanimoto_morgan": 0.694,
+      "perfil_afinidade_kiba": {
+        "n_medidas_em_comum": 12,
+        "pearson_r": 1.0
+      }
+    }
+  ],
+  "aprofundamento": [
+    {
+      "motivo": "aprofundamento (regra 2)",
+      "a": {
+        "id": "CHEMBL23327",
+        "nome": "PURVALANOLA",
+        "smiles": "CC(C)C(CO)NC1=NC2=C(C(=N1)NC3=CC(=CC=C3)Cl)N=CN2C(C)C",
+        "info": {
+          "chembl_id": "CHEMBL23327",
+          "pubchem_cid": 456214,
+          "pubchem": {
+            "CID": 456214,
+            "MolecularFormula": "C19H25ClN6O",
+            "MolecularWeight": "388.9",
+            "IUPACName": "(2R)-2-[[6-(3-chloroanilino)-9-propan-2-ylpurin-2-yl]amino]-3-methylbutan-1-ol",
+            "XLogP": 4.3,
+            "TPSA": 87.9,
+            "HBondDonorCount": 3,
+            "HBondAcceptorCount": 6,
+            "Title": "Purvalanol A"
+          },
+          "pubchem_descricoes": [
+            {
+              "texto": "Purvalanol A is a purvalanol.",
+              "fonte": "ChEBI"
+            }
+          ],
+          "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/456214",
+          "chembl_alvos_pchembl_6+": {
+            "Cyclin-dependent kinase 1/cyclin B": 8.4,
+            "Cyclin-dependent kinase 2": 8.4,
+            "Cyclin-dependent kinase 1/cyclin B1": 8.4,
+            "Cyclin-dependent kinase 4": 8.4,
+            "Thyrotropin receptor": 7.9,
+            "Cyclin-dependent kinase 2/cyclin A": 7.52,
+            "Cyclin-dependent kinase 2/cyclin E": 7.46,
+            "Cyclin-dependent kinase 1": 7.3,
+            "CDK2/Cyclin A2": 7.16,
+            "Cyclin-dependent kinase 5/CDK5 activator 1": 7.12,
+            "Serine/threonine-protein kinase PAK 4": 6.89,
+            "Proto-oncogene tyrosine-protein kinase Src": 6.62,
+            "Dual specificity tyrosine-phosphorylation-regulated kinase 1A": 6.52,
+            "Cytochrome P450 1A2": 6.5,
+            "Cyclin-dependent kinase 4/cyclin D1": 6.07
+          },
+          "chembl_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL23327/"
+        }
+      },
+      "b": {
+        "id": "CHEMBL23254",
+        "nome": "PURVALANOL B",
+        "smiles": "CC(C)C(CO)NC1=NC2=C(C(=N1)NC3=CC(=C(C=C3)C(=O)O)Cl)N=CN2C(C)C",
+        "info": {
+          "chembl_id": "CHEMBL23254",
+          "pubchem_cid": 448991,
+          "pubchem": {
+            "CID": 448991,
+            "MolecularFormula": "C20H25ClN6O3",
+            "MolecularWeight": "432.9",
+            "IUPACName": "2-chloro-4-[[2-[[(2R)-1-hydroxy-3-methylbutan-2-yl]amino]-9-propan-2-ylpurin-6-yl]amino]benzoic acid",
+            "XLogP": 3.8,
+            "TPSA": 125,
+            "HBondDonorCount": 4,
+            "HBondAcceptorCount": 8,
+            "Title": "Purvalanol B"
+          },
+          "pubchem_descricoes": [
+            {
+              "texto": "Purvalanol B is a purvalanol. It has a role as a protein kinase inhibitor.",
+              "fonte": "ChEBI"
+            }
+          ],
+          "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/448991",
+          "chembl_alvos_pchembl_6+": {
+            "Cyclin-dependent kinase 1/cyclin B": 8.22,
+            "Cyclin-dependent kinase 2/cyclin A": 8.22,
+            "Cyclin-dependent kinase 1/cyclin B1": 8.22,
+            "Cyclin-dependent kinase 2": 8.22,
+            "Cyclin-dependent kinase 5/CDK5 activator 1": 8.22,
+            "CDK2/Cyclin A2": 8.22,
+            "Cyclin-dependent kinase 2/cyclin E": 8.05,
+            "BDNF/NT-3 growth factors receptor": 7.96,
+            "High affinity nerve growth factor receptor": 7.29
+          },
+          "chembl_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL23254/"
+        }
+      },
+      "cosseno": 0.98613,
+      "posicao_de_b_entre_vizinhos_de_a": 1,
+      "posicao_de_a_entre_vizinhos_de_b": 1,
+      "tanimoto_morgan": 0.708,
+      "perfil_afinidade_kiba": {
+        "n_medidas_em_comum": 17,
+        "pearson_r": 0.913
+      }
+    },
+    {
+      "motivo": "aprofundamento (regra 2)",
+      "a": {
+        "id": "CHEMBL296586",
+        "nome": "KENPAULLONE",
+        "smiles": "C1C2=C(C3=CC=CC=C3NC1=O)NC4=C2C=C(C=C4)Br",
+        "info": {
+          "chembl_id": "CHEMBL296586",
+          "pubchem_cid": 3820,
+          "pubchem": {
+            "CID": 3820,
+            "MolecularFormula": "C16H11BrN2O",
+            "MolecularWeight": "327.17",
+            "IUPACName": "9-bromo-7,12-dihydro-5H-indolo[3,2-d][1]benzazepin-6-one",
+            "XLogP": 3.3,
+            "TPSA": 44.9,
+            "HBondDonorCount": 2,
+            "HBondAcceptorCount": 1,
+            "Title": "Kenpaullone"
+          },
+          "pubchem_descricoes": [
+            {
+              "texto": "Kenpaullone is an indolobenzazepine that is paullone in which the hydrogen at position 9 is replaced by a bromo substituent. It is an ATP-competitive inhibitor of cyclin-dependent kinases (CDKs) and glycogen synthase kinase 3beta (GSK3beta). It has a role as a geroprotector, a cardioprotective agent, an EC 2.7.11.22 (cyclin-dependent kinase) inhibitor and an EC 2.7.11.26 (tau-protein kinase) inhibitor. It is an indolobenzazepine, a lactam and an organobromine compound. It is functionally related to a paullone.",
+              "fonte": "ChEBI"
+            }
+          ],
+          "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/3820",
+          "chembl_alvos_pchembl_6+": {
+            "Huntingtin": 9.0,
+            "Glycogen synthase kinase-3 beta": 8.4,
+            "Glycogen synthase kinase-3 alpha": 8.1,
+            "Glycogen synthase kinase-3": 7.64,
+            "Tyrosine-protein kinase Fyn": 7.2,
+            "CDK9/cyclin T1": 7.19,
+            "CDK9/Cyclin T": 7.19,
+            "Cyclin-dependent kinase 2": 7.0,
+            "Cell division cycle 7-related protein kinase": 7.0,
+            "Tyrosine-protein kinase Lyn": 6.9,
+            "Serine/threonine-protein kinase mTOR": 6.88,
+            "Peripheral myelin protein 22": 6.87,
+            "Thrombopoietin": 6.8,
+            "Cytochrome P450 1A2": 6.8,
+            "Tyrosine-protein kinase ABL1": 6.8,
+            "Ras-related protein Rab-9A": 6.44,
+            "Cyclin-dependent kinase 1": 6.4,
+            "Cyclin-dependent kinase 1/cyclin B": 6.4,
+            "Cyclin-dependent kinase 1/cyclin B1": 6.4,
+            "Cytochrome P450 2D6": 6.4,
+            "Serine/threonine-protein kinase PLK4": 6.4,
+            "Casein kinase II subunit alpha": 6.4,
+            "Vascular endothelial growth factor receptor 3": 6.4,
+            "Vascular endothelial growth factor receptor 1": 6.4,
+            "Tyrosine-protein kinase Lck": 6.33,
+            "NPC intracellular cholesterol transporter 1": 6.29,
+            "Serine/threonine-protein kinase 3": 6.2,
+            "MAP/microtubule affinity-regulating kinase 3": 6.2,
+            "Serine/threonine-protein kinase Chk2": 6.2,
+            "Cyclin-dependent kinase 2/cyclin A": 6.17,
+            "Cyclin-dependent kinase 5/CDK5 activator 1": 6.07,
+            "Proto-oncogene tyrosine-protein kinase Src": 6.0,
+            "Serine/threonine-protein kinase MARK2": 6.0
+          },
+          "chembl_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL296586/"
+        }
+      },
+      "b": {
+        "id": "CHEMBL336961",
+        "nome": "AZAKENPAULLONE",
+        "smiles": "C1C2=C(C3=C(C=CC=N3)NC1=O)NC4=C2C=C(C=C4)Br",
+        "info": {
+          "chembl_id": "CHEMBL336961",
+          "pubchem_cid": 6538897,
+          "pubchem": {
+            "CID": 6538897,
+            "MolecularFormula": "C15H10BrN3O",
+            "MolecularWeight": "328.16",
+            "IUPACName": "14-bromo-3,8,18-triazatetracyclo[9.7.0.02,7.012,17]octadeca-1(11),2(7),3,5,12(17),13,15-heptaen-9-one",
+            "XLogP": 2.2,
+            "TPSA": 57.8,
+            "HBondDonorCount": 2,
+            "HBondAcceptorCount": 2,
+            "Title": "Azakenpaullone"
+          },
+          "pubchem_descricoes": [
+            {
+              "texto": "1-azakenpaullone is an organic heterotetracyclic compound that is 7,12-dihydropyrido[3',2':2,3]azepino[4,5-b]indole substituted at positions 6 and 9 by oxo and bromo groups respectively. It has a role as a Wnt signalling activator and an EC 2.7.11.26 (tau-protein kinase) inhibitor. It is a lactam, an organobromine compound, an organonitrogen heterocyclic compound and an organic heterotetracyclic compound.",
+              "fonte": "ChEBI"
+            }
+          ],
+          "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/6538897",
+          "chembl_alvos_pchembl_6+": {
+            "Glycogen synthase kinase-3 beta": 8.4,
+            "Glycogen synthase kinase-3 alpha": 8.3,
+            "Glycogen synthase kinase-3": 7.75,
+            "Tyrosine-protein kinase Fyn": 7.0,
+            "Cyclin-dependent kinase 2": 6.3,
+            "Tyrosine-protein kinase Lck": 6.2,
+            "Tyrosine-protein kinase ABL1": 6.2
+          },
+          "chembl_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL336961/"
+        }
+      },
+      "cosseno": 0.98735,
+      "posicao_de_b_entre_vizinhos_de_a": 1,
+      "posicao_de_a_entre_vizinhos_de_b": 1,
+      "tanimoto_morgan": 0.673,
+      "perfil_afinidade_kiba": {
+        "n_medidas_em_comum": 80,
+        "pearson_r": 0.832
+      }
+    }
+  ],
+  "contraste": {
+    "motivo": "contraste: par menos similar entre os nomeados",
+    "a": {
+      "id": "CHEMBL28509",
+      "nome": "EDELFOSINE",
+      "smiles": "CCCCCCCCCCCCCCCCCCOCC(COP(=O)([O-])OCC[N+](C)(C)C)OC",
+      "info": {
+        "chembl_id": "CHEMBL28509",
+        "pubchem_cid": 1392,
+        "pubchem": {
+          "CID": 1392,
+          "MolecularFormula": "C27H58NO6P",
+          "MolecularWeight": "523.7",
+          "IUPACName": "(2-methoxy-3-octadecoxypropyl) 2-(trimethylazaniumyl)ethyl phosphate",
+          "XLogP": 7.6,
+          "TPSA": 77.1,
+          "HBondDonorCount": 0,
+          "HBondAcceptorCount": 6,
+          "Title": "Edelfosine"
+        },
+        "pubchem_descricoes": [
+          {
+            "texto": "1-octadecyl-2-methylglycero-3-phosphocholine is a glycerophosphocholine that is glycero-3-phosphocholine substituted at positions 1 and 2 by octadecyl and methyl groups respectively.",
+            "fonte": "ChEBI"
+          }
+        ],
+        "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/1392",
+        "chembl_alvos_pchembl_6+": {
+          "HL-60": 6.0,
+          "THP-1": 6.0
+        },
+        "chembl_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL28509/"
+      }
+    },
+    "b": {
+      "id": "CHEMBL280074",
+      "nome": "OLOMOUCINE",
+      "smiles": "CN1C=NC2=C1N=C(N=C2NCC3=CC=CC=C3)NCCO",
+      "info": {
+        "chembl_id": "CHEMBL280074",
+        "pubchem_cid": 4592,
+        "pubchem": {
+          "CID": 4592,
+          "MolecularFormula": "C15H18N6O",
+          "MolecularWeight": "298.34",
+          "IUPACName": "2-[[6-(benzylamino)-9-methylpurin-2-yl]amino]ethanol",
+          "XLogP": 1.5,
+          "TPSA": 87.9,
+          "HBondDonorCount": 3,
+          "HBondAcceptorCount": 6,
+          "Title": "Olomoucine"
+        },
+        "pubchem_descricoes": [
+          {
+            "texto": "Olomoucine is a 9H-purine that is substituted by a (2-hydroxyethyl)nitrilo, benzylnitrilo and a methyl group at positions 2,6 and 9, respectively. It is a cyclin-dependent kinase inhibitor. It has a role as an EC 2.7.11.22 (cyclin-dependent kinase) inhibitor. It is a member of ethanolamines and a member of 2,6-diaminopurines.",
+            "fonte": "ChEBI"
+          }
+        ],
+        "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/4592",
+        "chembl_alvos_pchembl_6+": {
+          "Tyrosyl-DNA phosphodiesterase 1": 7.05,
+          "Survival motor neuron protein": 6.05
+        },
+        "chembl_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL280074/"
+      }
+    },
+    "cosseno": 0.29338,
+    "posicao_de_b_entre_vizinhos_de_a": 2096,
+    "posicao_de_a_entre_vizinhos_de_b": 2110,
+    "tanimoto_morgan": 0.025,
+    "perfil_afinidade_kiba": {
+      "n_medidas_em_comum": 0,
+      "pearson_r": null
+    }
+  }
+}

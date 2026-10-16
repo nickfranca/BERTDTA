@@ -1,0 +1,260 @@
+{
+  "limite_antigo_tokens": 128,
+  "limite_novo_tokens": 512,
+  "n_truncados": 22,
+  "vetores": {
+    "nao_truncados_diferenca_absoluta_max": 0.0,
+    "nao_truncados_cosseno_min": 1.0,
+    "truncados_cosseno_antes_depois": {
+      "min": 0.841,
+      "mediana": 0.9883,
+      "max": 1.0
+    }
+  },
+  "vizinhos_dos_truncados_k10": {
+    "fracao_vizinhos_mantidos_mediana": 0.7,
+    "fracao_de_vizinhos_que_tambem_sao_truncados_antes": 0.56,
+    "fracao_de_vizinhos_que_tambem_sao_truncados_depois": 0.62,
+    "peso_molecular_mediano_dos_vizinhos_antes": 966,
+    "peso_molecular_mediano_dos_vizinhos_depois": 941,
+    "peso_molecular_mediano_dos_proprios_truncados": 1089,
+    "peso_molecular_mediano_geral": 378
+  },
+  "mapa_umap": {
+    "umap_recalculado_igual_ao_de_agosto": true,
+    "truncados_fora_da_nuvem_principal_antes": 22,
+    "truncados_fora_da_nuvem_principal_depois": 22,
+    "fracao_de_todos_fora_da_nuvem_antes": 0.165,
+    "fracao_de_todos_fora_da_nuvem_depois": 0.13
+  },
+  "controle_moleculas_grandes_nao_truncadas": {
+    "criterio": "peso molecular > 900 Da e SMILES <= 128 tokens",
+    "n": 12,
+    "no_grupo_isolado_dos_truncados_mapa_antigo": 4,
+    "fora_da_nuvem_principal_mapa_antigo": 12,
+    "tamanho_do_grupo_isolado": 66,
+    "peso_molecular_mediano_dos_nao_truncados_do_grupo": 579
+  },
+  "por_farmaco_truncado": [
+    {
+      "id": "CHEMBL1159459",
+      "tokens": 129,
+      "peso_molecular": 957,
+      "fracao_lida_antes": 0.99,
+      "cosseno_antes_depois": 1.0,
+      "vizinhos_mantidos_k10": 0.9,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL1159460",
+      "tokens": 130,
+      "peso_molecular": 955,
+      "fracao_lida_antes": 0.98,
+      "cosseno_antes_depois": 0.9998,
+      "vizinhos_mantidos_k10": 1.0,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL1159466",
+      "tokens": 134,
+      "peso_molecular": 953,
+      "fracao_lida_antes": 0.95,
+      "cosseno_antes_depois": 0.9972,
+      "vizinhos_mantidos_k10": 0.7,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL1159467",
+      "tokens": 157,
+      "peso_molecular": 1121,
+      "fracao_lida_antes": 0.81,
+      "cosseno_antes_depois": 0.9831,
+      "vizinhos_mantidos_k10": 0.3,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL265502",
+      "tokens": 155,
+      "peso_molecular": 1297,
+      "fracao_lida_antes": 0.82,
+      "cosseno_antes_depois": 0.9891,
+      "vizinhos_mantidos_k10": 0.8,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL288273",
+      "tokens": 140,
+      "peso_molecular": 935,
+      "fracao_lida_antes": 0.91,
+      "cosseno_antes_depois": 0.9883,
+      "vizinhos_mantidos_k10": 0.7,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL288949",
+      "tokens": 140,
+      "peso_molecular": 935,
+      "fracao_lida_antes": 0.91,
+      "cosseno_antes_depois": 0.9883,
+      "vizinhos_mantidos_k10": 0.7,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL310950",
+      "tokens": 130,
+      "peso_molecular": 921,
+      "fracao_lida_antes": 0.98,
+      "cosseno_antes_depois": 0.9996,
+      "vizinhos_mantidos_k10": 0.7,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL384283",
+      "tokens": 145,
+      "peso_molecular": 1109,
+      "fracao_lida_antes": 0.88,
+      "cosseno_antes_depois": 0.9969,
+      "vizinhos_mantidos_k10": 0.7,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL386276",
+      "tokens": 179,
+      "peso_molecular": 1323,
+      "fracao_lida_antes": 0.71,
+      "cosseno_antes_depois": 0.9707,
+      "vizinhos_mantidos_k10": 0.4,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL406635",
+      "tokens": 158,
+      "peso_molecular": 1069,
+      "fracao_lida_antes": 0.81,
+      "cosseno_antes_depois": 0.9683,
+      "vizinhos_mantidos_k10": 0.4,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL407558",
+      "tokens": 187,
+      "peso_molecular": 1235,
+      "fracao_lida_antes": 0.68,
+      "cosseno_antes_depois": 0.9733,
+      "vizinhos_mantidos_k10": 0.7,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL407914",
+      "tokens": 167,
+      "peso_molecular": 1177,
+      "fracao_lida_antes": 0.76,
+      "cosseno_antes_depois": 0.973,
+      "vizinhos_mantidos_k10": 0.4,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL409397",
+      "tokens": 502,
+      "peso_molecular": 3741,
+      "fracao_lida_antes": 0.25,
+      "cosseno_antes_depois": 0.841,
+      "vizinhos_mantidos_k10": 0.2,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL411351",
+      "tokens": 157,
+      "peso_molecular": 1153,
+      "fracao_lida_antes": 0.81,
+      "cosseno_antes_depois": 0.9852,
+      "vizinhos_mantidos_k10": 0.7,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL411401",
+      "tokens": 171,
+      "peso_molecular": 1207,
+      "fracao_lida_antes": 0.75,
+      "cosseno_antes_depois": 0.9665,
+      "vizinhos_mantidos_k10": 0.6,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL413375",
+      "tokens": 248,
+      "peso_molecular": 1877,
+      "fracao_lida_antes": 0.51,
+      "cosseno_antes_depois": 0.9787,
+      "vizinhos_mantidos_k10": 0.7,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL415414",
+      "tokens": 132,
+      "peso_molecular": 1376,
+      "fracao_lida_antes": 0.97,
+      "cosseno_antes_depois": 0.9994,
+      "vizinhos_mantidos_k10": 1.0,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL507308",
+      "tokens": 129,
+      "peso_molecular": 939,
+      "fracao_lida_antes": 0.99,
+      "cosseno_antes_depois": 1.0,
+      "vizinhos_mantidos_k10": 0.8,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL525240",
+      "tokens": 133,
+      "peso_molecular": 955,
+      "fracao_lida_antes": 0.96,
+      "cosseno_antes_depois": 0.9984,
+      "vizinhos_mantidos_k10": 0.7,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL611124",
+      "tokens": 158,
+      "peso_molecular": 1067,
+      "fracao_lida_antes": 0.81,
+      "cosseno_antes_depois": 0.9876,
+      "vizinhos_mantidos_k10": 0.8,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    },
+    {
+      "id": "CHEMBL79244",
+      "tokens": 136,
+      "peso_molecular": 937,
+      "fracao_lida_antes": 0.94,
+      "cosseno_antes_depois": 0.9976,
+      "vizinhos_mantidos_k10": 0.6,
+      "fora_da_nuvem_antes": true,
+      "fora_da_nuvem_depois": true
+    }
+  ]
+}

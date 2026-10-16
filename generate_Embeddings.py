@@ -1,5 +1,5 @@
 """
-generate_kiba_embeddings.py
+generate_Embeddings.py
 
 Missao: gerar embeddings de farmacos (ChemBERTa) e proteinas (ProtBERT)
 para o dataset KIBA, e salvar em disco para uso posterior (visualizacao

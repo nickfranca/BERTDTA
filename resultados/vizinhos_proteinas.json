@@ -1,0 +1,515 @@
+{
+  "visao_geral": {
+    "n_proteinas": 229,
+    "cosseno_todos_pares": {
+      "media": 0.8206,
+      "mediana": 0.8487,
+      "minimo": 0.0161
+    },
+    "identidade_mediana_vizinho_mais_proximo": 0.229,
+    "identidade_mediana_200_pares_aleatorios": 0.151,
+    "perfil_afinidade_referencia": {
+      "mediana_r_vizinho_mais_proximo": 0.589,
+      "n_vizinhos_com_medidas_suficientes": 170,
+      "mediana_r_pares_aleatorios": 0.28,
+      "n_pares_aleatorios": 3252
+    },
+    "truncadas_x_dominio_catalitico": {
+      "totalmente_dentro": [
+        "ROCK2 (O75116, 1388 aa)",
+        "MAP4K4 (O95819, 1239 aa)",
+        "ABL1 (P00519, 1130 aa)",
+        "EGFR (P00533, 1210 aa)",
+        "ERBB2 (P04626, 1255 aa)",
+        "PDGFRB (P09619, 1106 aa)",
+        "PDGFRA (P16234, 1089 aa)",
+        "EPHB2 (P29323, 1055 aa)",
+        "ABL2 (P42684, 1182 aa)",
+        "MAP3K9 (P80192, 1104 aa)",
+        "PTK2 (Q05397, 1052 aa)",
+        "TNK2 (Q07912, 1038 aa)",
+        "MERTK (Q12866, 999 aa)",
+        "ROCK1 (Q13464, 1354 aa)",
+        "PTK2B (Q14289, 1009 aa)",
+        "ERBB4 (Q15303, 1308 aa)",
+        "CDC42BPA (Q5VT25, 1732 aa)",
+        "TAOK1 (Q7L7X3, 1001 aa)",
+        "MINK1 (Q8N4C8, 1332 aa)",
+        "MAP3K5 (Q99683, 1374 aa)",
+        "SLK (Q9H2G2, 1235 aa)",
+        "HIPK2 (Q9H2X6, 1198 aa)"
+      ],
+      "cortado_no_meio": [
+        "PIK3CD (O00329, 1044 aa)",
+        "JAK2 (O60674, 1132 aa)",
+        "RET (P07949, 1114 aa)",
+        "FLT1 (P17948, 1338 aa)",
+        "JAK1 (P23458, 1154 aa)",
+        "TYK2 (P29597, 1187 aa)",
+        "FLT4 (P35916, 1363 aa)",
+        "KDR (P35968, 1356 aa)",
+        "PIK3CA (P42336, 1068 aa)",
+        "PIK3CB (P42338, 1070 aa)",
+        "PIK3CG (P48736, 1102 aa)",
+        "JAK3 (P52333, 1124 aa)",
+        "TEK (Q02763, 1124 aa)"
+      ],
+      "totalmente_fora": [
+        "INSR (P06213, 1382 aa)",
+        "IGF1R (P08069, 1367 aa)",
+        "MET (P08581, 1390 aa)",
+        "ROS1 (P08922, 2347 aa)",
+        "MTOR (P42345, 2549 aa)",
+        "PRKDC (P78527, 4128 aa)",
+        "MST1R (Q04912, 1400 aa)",
+        "LRRK2 (Q5S007, 2527 aa)",
+        "PASK (Q96RG2, 1323 aa)",
+        "ALK (Q9UM73, 1620 aa)"
+      ],
+      "sem_dominio_catalitico_anotado": []
+    }
+  },
+  "pares_mais_proximos": [
+    {
+      "motivo": "1o par mais proximo do dataset",
+      "a": {
+        "id": "P54646",
+        "grupo_quinase": "CAMK",
+        "tamanho": 552,
+        "info": {
+          "nome": "5'-AMP-activated protein kinase catalytic subunit alpha-2",
+          "gene": "PRKAA2",
+          "tamanho": 552,
+          "familia_uniprot": [
+            "Belongs to the protein kinase superfamily. CAMK Ser/Thr protein kinase family. SNF1 subfamily"
+          ],
+          "dominios": [
+            {
+              "nome": "Protein kinase",
+              "inicio": 16,
+              "fim": 268
+            }
+          ],
+          "funcao": [
+            "Catalytic subunit of AMP-activated protein kinase (AMPK), an energy sensor protein kinase that plays a key role in regulating cellular energy metabolism (PubMed:17307971, PubMed:17712357). In response to reduction of intracellular ATP levels, AMPK activates energy-producing pathways and inhibits energy-consuming processes: inhibits protein, carbohydrate and lipid biosynthesis, as well as cell growth and proliferation (PubMed:17307971, PubMed:17712357). AMPK acts via direct phosphorylation of metabolic enzymes, and by longer-term effects via phosphorylation of transcription regulators (PubMed:17307971, PubMed:17712357). Regulates lipid synthesis by phosphorylating and inactivating lipid metabolic enzymes such as ACACA, ACACB, GYS1, HMGCR and LIPE; regulates fatty acid and cholesterol synthesis by phosphorylating acetyl-CoA carboxylase (ACACA and ACACB) and hormone-sensitive lipase (LIPE) enzymes, respectively (PubMed:7959015). Promotes lipolysis of lipid droplets by mediating phosphorylation of isoform 1 of CHKA (CHKalpha2) (PubMed:34077757). Regulates insulin-signaling and glycolysis by phosphorylating IRS1, PFKFB2 and PFKFB3 (By similarity). Involved in insulin receptor/INSR internalization (PubMed:25687571). AMPK stimulates glucose uptake in muscle by increasing the translocation of the glucose transporter SLC2A4/GLUT4 to the plasma membrane, possibly by mediating phosphorylation of TBC1D4/AS160 (By similarity). Regulates transcription and chromatin structure by phosphorylating transcription regulators involved in energy metabolism such as CRTC2/TORC2, FOXO3, histone H2B, HDAC5, MEF2C, MLXIPL/ChREBP, EP300, HNF4A, p53/TP53, SREBF1, SREBF2 and PPARGC1A (PubMed:11518699, PubMed:11554766, PubMed:15866171, PubMed:17711846, PubMed:18184930). Acts as a key regulator of glucose homeostasis in liver by phosphorylating CRTC2/TORC2, leading to CRTC2/TORC2 sequestration in the cytoplasm (By similarity). In response to stress, phosphorylates 'Ser-36' of histone H2B (H2BS36ph), leading to promote transcription (By similarity). Acts as a key regulator of cell growth and proliferation by phosphorylating FNIP1, TSC2, RPTOR, WDR24 and ATG1/ULK1: in response to nutrient limitation, negatively regulates the mTORC1 complex by phosphorylating RPTOR component of the mTORC1 complex and by phosphorylating and activating TSC2 (PubMed:14651849, PubMed:20160076, PubMed:21205641). Also phosphorylates and inhibits GATOR2 subunit WDR24 in response to nutrient limitation, leading to suppress glucose-mediated mTORC1 activation (PubMed:36732624). In response to energetic stress, phosphorylates FNIP1, inactivating the non-canonical mTORC1 signaling, thereby promoting nuclear translocation of TFEB and TFE3, and inducing transcription of lysosomal or autophagy genes (PubMed:37079666). In response to nutrient limitation, promotes autophagy by phosphorylating and activating ATG1/ULK1 (PubMed:21205641). In that process, it also activates WDR45/WIPI4 (PubMed:28561066). Phosphorylates CASP6, thereby preventing its autoprocessing and subsequent activation (PubMed:32029622). AMPK also acts as a regulator of circadian rhythm by mediating phosphorylation of CRY1, leading to destabilize it (By similarity). May regulate the Wnt signaling pathway by phosphorylating CTNNB1, leading to stabilize it (By similarity). Also acts as a regulator of cellular polarity by remodeling the actin cytoskeleton; probably by indirectly activating myosin (PubMed:17486097). Also phosphorylates CFTR, EEF2K, KLC1, NOS3 and SLC12A1 (PubMed:12519745, PubMed:20074060). Plays an important role in the differential regulation of pro-autophagy (composed of PIK3C3, BECN1, PIK3R4 and UVRAG or ATG14) and non-autophagy (composed of PIK3C3, BECN1 and PIK3R4) complexes, in response to glucose starvation (By similarity). Can inhibit the non-autophagy complex by phosphorylating PIK3C3 and can activate the pro-autophagy complex by phosphorylating BECN1 (By similarity). Upon glucose starvation, promotes ARF6 activation in a kinase-independent manner leading to cell migration (PubMed:36017701). Upon glucose deprivation mediates the phosphorylation of ACSS2 at 'Ser-659', which exposes the nuclear localization signal of ACSS2, required for its interaction with KPNA1 and nuclear translocation (PubMed:28552616). Upon stress, regulates mitochondrial fragmentation through phosphorylation of MTFR1L (PubMed:36367943)"
+          ],
+          "uniprot_url": "https://www.uniprot.org/uniprotkb/P54646/entry"
+        }
+      },
+      "b": {
+        "id": "Q13131",
+        "grupo_quinase": "CAMK",
+        "tamanho": 559,
+        "info": {
+          "nome": "5'-AMP-activated protein kinase catalytic subunit alpha-1",
+          "gene": "PRKAA1",
+          "tamanho": 559,
+          "familia_uniprot": [
+            "Belongs to the protein kinase superfamily. CAMK Ser/Thr protein kinase family. SNF1 subfamily"
+          ],
+          "dominios": [
+            {
+              "nome": "Protein kinase",
+              "inicio": 27,
+              "fim": 279
+            }
+          ],
+          "funcao": [
+            "Catalytic subunit of AMP-activated protein kinase (AMPK), an energy sensor protein kinase that plays a key role in regulating cellular energy metabolism (PubMed:17307971, PubMed:17712357, PubMed:24563466, PubMed:31492851, PubMed:37821951, PubMed:40233740). In response to reduction of intracellular ATP levels, AMPK activates energy-producing pathways and inhibits energy-consuming processes: inhibits protein, carbohydrate and lipid biosynthesis, as well as cell growth and proliferation (PubMed:17307971, PubMed:17712357). AMPK acts via direct phosphorylation of metabolic enzymes, and by longer-term effects via phosphorylation of transcription regulators (PubMed:17307971, PubMed:17712357). Regulates lipid synthesis by phosphorylating and inactivating lipid metabolic enzymes such as ACACA, ACACB, GYS1, HMGCR and LIPE; regulates fatty acid and cholesterol synthesis by phosphorylating acetyl-CoA carboxylase (ACACA and ACACB) and hormone-sensitive lipase (LIPE) enzymes, respectively (By similarity). Promotes lipolysis of lipid droplets by mediating phosphorylation of isoform 1 of CHKA (CHKalpha2) (PubMed:34077757). Regulates insulin-signaling and glycolysis by phosphorylating IRS1, PFKFB2 and PFKFB3 (By similarity). AMPK stimulates glucose uptake in muscle by increasing the translocation of the glucose transporter SLC2A4/GLUT4 to the plasma membrane, possibly by mediating phosphorylation of TBC1D4/AS160 (By similarity). Regulates transcription and chromatin structure by phosphorylating transcription regulators involved in energy metabolism such as CRTC2/TORC2, FOXO3, histone H2B, HDAC5, MEF2C, MLXIPL/ChREBP, EP300, HNF4A, p53/TP53, SREBF1, SREBF2 and PPARGC1A (PubMed:11518699, PubMed:11554766, PubMed:15866171, PubMed:17711846, PubMed:18184930). Acts as a key regulator of glucose homeostasis in liver by phosphorylating CRTC2/TORC2, leading to CRTC2/TORC2 sequestration in the cytoplasm (By similarity). In response to stress, phosphorylates 'Ser-36' of histone H2B (H2BS36ph), leading to promote transcription (By similarity). Acts as a key regulator of cell growth and proliferation by phosphorylating FNIP1, TSC2, RPTOR, WDR24 and ATG1/ULK1: in response to nutrient limitation, negatively regulates the mTORC1 complex by phosphorylating RPTOR component of the mTORC1 complex and by phosphorylating and activating TSC2 (PubMed:14651849, PubMed:18439900, PubMed:20160076, PubMed:21205641). Also phosphorylates and inhibits GATOR2 subunit WDR24 in response to nutrient limitation, leading to suppress glucose-mediated mTORC1 activation (PubMed:36732624). In response to energetic stress, phosphorylates FNIP1, inactivating the non-canonical mTORC1 signaling, thereby promoting nuclear translocation of TFEB and TFE3, and inducing transcription of lysosomal or autophagy genes (PubMed:37079666). In response to nutrient limitation, promotes autophagy by phosphorylating and activating ATG1/ULK1 (PubMed:21205641). In that process, it also activates WDR45/WIPI4 (PubMed:28561066). Phosphorylates CASP6, thereby preventing its autoprocessing and subsequent activation (PubMed:32029622). In response to nutrient limitation, phosphorylates transcription factor FOXO3 promoting FOXO3 mitochondrial import (By similarity). Also acts as a regulator of cellular polarity by remodeling the actin cytoskeleton; probably by indirectly activating myosin (PubMed:17486097). AMPK also acts as a regulator of circadian rhythm by mediating phosphorylation of CRY1, leading to destabilize it (By similarity). May regulate the Wnt signaling pathway by phosphorylating CTNNB1, leading to stabilize it (By similarity). Also has tau-protein kinase activity: in response to amyloid beta A4 protein (APP) exposure, activated by CAMKK2, leading to phosphorylation of MAPT/TAU; however the relevance of such data remains unclear in vivo (By similarity). Also phosphorylates CFTR, EEF2K, KLC1, NOS3 and SLC12A1 (PubMed:12519745, PubMed:20074060). Regulates hepatic lipogenesis. Activated via SIRT3, represses sterol regulatory element-binding protein (SREBP) transcriptional activities and ATP-consuming lipogenesis to restore cellular energy balance. Upon stress, regulates mitochondrial fragmentation through phosphorylation of MTFR1L (PubMed:36367943). Phosphorylates ALDH7A1 in response to cellular stress, such as hypoxia or ferroptotic stress, promoting ALDH7A1 recruitment to membranes (PubMed:31492851, PubMed:40233740)"
+          ],
+          "uniprot_url": "https://www.uniprot.org/uniprotkb/Q13131/entry"
+        }
+      },
+      "cosseno": 0.9959,
+      "posicao_de_b_entre_vizinhos_de_a": 1,
+      "posicao_de_a_entre_vizinhos_de_b": 1,
+      "identidade_sequencia": 0.749,
+      "perfil_afinidade_kiba": {
+        "n_medidas_em_comum": 58,
+        "pearson_r": 0.995
+      }
+    },
+    {
+      "motivo": "2o par mais proximo do dataset",
+      "a": {
+        "id": "O75116",
+        "grupo_quinase": "AGC",
+        "tamanho": 1388,
+        "info": {
+          "nome": "Rho-associated protein kinase 2",
+          "gene": "ROCK2",
+          "tamanho": 1388,
+          "familia_uniprot": [
+            "Belongs to the protein kinase superfamily. AGC Ser/Thr protein kinase family"
+          ],
+          "dominios": [
+            {
+              "nome": "Protein kinase",
+              "inicio": 92,
+              "fim": 354
+            },
+            {
+              "nome": "AGC-kinase C-terminal",
+              "inicio": 357,
+              "fim": 425
+            },
+            {
+              "nome": "REM-1",
+              "inicio": 497,
+              "fim": 573
+            },
+            {
+              "nome": "RhoBD",
+              "inicio": 979,
+              "fim": 1047
+            },
+            {
+              "nome": "PH",
+              "inicio": 1150,
+              "fim": 1349
+            }
+          ],
+          "funcao": [
+            "Protein kinase which is a key regulator of actin cytoskeleton and cell polarity. Involved in regulation of smooth muscle contraction, actin cytoskeleton organization, stress fiber and focal adhesion formation, neurite retraction, cell adhesion and motility via phosphorylation of ADD1, BRCA2, CNN1, EZR, DPYSL2, EP300, MSN, MYL9/MLC2, NPM1, RDX, PPP1R12A and VIM. Phosphorylates SORL1 and IRF4. Acts as a negative regulator of VEGF-induced angiogenic endothelial cell activation. Positively regulates the activation of p42/MAPK1-p44/MAPK3 and of p90RSK/RPS6KA1 during myogenic differentiation. Plays an important role in the timely initiation of centrosome duplication. Inhibits keratinocyte terminal differentiation. May regulate closure of the eyelids and ventral body wall through organization of actomyosin bundles. Plays a critical role in the regulation of spine and synaptic properties in the hippocampus. Plays an important role in generating the circadian rhythm of the aortic myofilament Ca(2+) sensitivity and vascular contractility by modulating the myosin light chain phosphorylation"
+          ],
+          "uniprot_url": "https://www.uniprot.org/uniprotkb/O75116/entry"
+        }
+      },
+      "b": {
+        "id": "Q13464",
+        "grupo_quinase": "AGC",
+        "tamanho": 1354,
+        "info": {
+          "nome": "Rho-associated protein kinase 1",
+          "gene": "ROCK1",
+          "tamanho": 1354,
+          "familia_uniprot": [
+            "Belongs to the protein kinase superfamily. AGC Ser/Thr protein kinase family"
+          ],
+          "dominios": [
+            {
+              "nome": "Protein kinase",
+              "inicio": 76,
+              "fim": 338
+            },
+            {
+              "nome": "AGC-kinase C-terminal",
+              "inicio": 341,
+              "fim": 409
+            },
+            {
+              "nome": "REM-1",
+              "inicio": 479,
+              "fim": 556
+            },
+            {
+              "nome": "RhoBD",
+              "inicio": 949,
+              "fim": 1015
+            },
+            {
+              "nome": "PH",
+              "inicio": 1118,
+              "fim": 1317
+            }
+          ],
+          "funcao": [
+            "Protein kinase which is a key regulator of the actin cytoskeleton and cell polarity (PubMed:10436159, PubMed:10652353, PubMed:11018042, PubMed:11283607, PubMed:17158456, PubMed:18573880, PubMed:19131646, PubMed:8617235, PubMed:9722579). Involved in regulation of smooth muscle contraction, actin cytoskeleton organization, stress fiber and focal adhesion formation, neurite retraction, cell adhesion and motility via phosphorylation of DAPK3, GFAP, LIMK1, LIMK2, MYL9/MLC2, TPPP, PFN1 and PPP1R12A (PubMed:10436159, PubMed:10652353, PubMed:11018042, PubMed:11283607, PubMed:17158456, PubMed:18573880, PubMed:19131646, PubMed:23093407, PubMed:23355470, PubMed:8617235, PubMed:9722579). Phosphorylates FHOD1 and acts synergistically with it to promote SRC-dependent non-apoptotic plasma membrane blebbing (PubMed:18694941). Phosphorylates JIP3 and regulates the recruitment of JNK to JIP3 upon UVB-induced stress (PubMed:19036714). Acts as a suppressor of inflammatory cell migration by regulating PTEN phosphorylation and stability (By similarity). Acts as a negative regulator of VEGF-induced angiogenic endothelial cell activation (PubMed:19181962). Required for centrosome positioning and centrosome-dependent exit from mitosis (By similarity). Plays a role in terminal erythroid differentiation (PubMed:21072057). Inhibits podocyte motility via regulation of actin cytoskeletal dynamics and phosphorylation of CFL1 (By similarity). Promotes keratinocyte terminal differentiation (PubMed:19997641). Involved in osteoblast compaction through the fibronectin fibrillogenesis cell-mediated matrix assembly process, essential for osteoblast mineralization (By similarity). May regulate closure of the eyelids and ventral body wall by inducing the assembly of actomyosin bundles (By similarity)"
+          ],
+          "uniprot_url": "https://www.uniprot.org/uniprotkb/Q13464/entry"
+        }
+      },
+      "cosseno": 0.99586,
+      "posicao_de_b_entre_vizinhos_de_a": 1,
+      "posicao_de_a_entre_vizinhos_de_b": 1,
+      "identidade_sequencia": 0.646,
+      "perfil_afinidade_kiba": {
+        "n_medidas_em_comum": 742,
+        "pearson_r": 0.886
+      }
+    },
+    {
+      "motivo": "3o par mais proximo do dataset",
+      "a": {
+        "id": "P17948",
+        "grupo_quinase": "TK",
+        "tamanho": 1338,
+        "info": {
+          "nome": "Vascular endothelial growth factor receptor 1",
+          "gene": "FLT1",
+          "tamanho": 1338,
+          "familia_uniprot": [
+            "Belongs to the protein kinase superfamily. Tyr protein kinase family. CSF-1/PDGF receptor subfamily"
+          ],
+          "dominios": [
+            {
+              "nome": "Ig-like C2-type 1",
+              "inicio": 32,
+              "fim": 123
+            },
+            {
+              "nome": "Ig-like C2-type 2",
+              "inicio": 151,
+              "fim": 214
+            },
+            {
+              "nome": "Ig-like C2-type 3",
+              "inicio": 230,
+              "fim": 327
+            },
+            {
+              "nome": "Ig-like C2-type 4",
+              "inicio": 335,
+              "fim": 421
+            },
+            {
+              "nome": "Ig-like C2-type 5",
+              "inicio": 428,
+              "fim": 553
+            },
+            {
+              "nome": "Ig-like C2-type 6",
+              "inicio": 556,
+              "fim": 654
+            },
+            {
+              "nome": "Ig-like C2-type 7",
+              "inicio": 661,
+              "fim": 747
+            },
+            {
+              "nome": "Protein kinase",
+              "inicio": 827,
+              "fim": 1158
+            }
+          ],
+          "funcao": [
+            "Tyrosine-protein kinase that acts as a cell-surface receptor for VEGFA, VEGFB and PGF, and plays an essential role in the development of embryonic vasculature, the regulation of angiogenesis, cell survival, cell migration, macrophage function, chemotaxis, and cancer cell invasion. Acts as a positive regulator of postnatal retinal hyaloid vessel regression (By similarity). May play an essential role as a negative regulator of embryonic angiogenesis by inhibiting excessive proliferation of endothelial cells. Can promote endothelial cell proliferation, survival and angiogenesis in adulthood. Its function in promoting cell proliferation seems to be cell-type specific. Promotes PGF-mediated proliferation of endothelial cells, proliferation of some types of cancer cells, but does not promote proliferation of normal fibroblasts (in vitro). Has very high affinity for VEGFA and relatively low protein kinase activity; may function as a negative regulator of VEGFA signaling by limiting the amount of free VEGFA and preventing its binding to KDR. Modulates KDR signaling by forming heterodimers with KDR. Ligand binding leads to the activation of several signaling cascades. Activation of PLCG leads to the production of the cellular signaling molecules diacylglycerol and inositol 1,4,5-trisphosphate and the activation of protein kinase C. Mediates phosphorylation of PIK3R1, the regulatory subunit of phosphatidylinositol 3-kinase, leading to activation of phosphatidylinositol kinase and the downstream signaling pathway. Mediates activation of MAPK1/ERK2, MAPK3/ERK1 and the MAP kinase signaling pathway, as well as of the AKT1 signaling pathway. Phosphorylates SRC and YES1, and may also phosphorylate CBL. Promotes phosphorylation of AKT1 at 'Ser-473'. Promotes phosphorylation of PTK2/FAK1 (PubMed:16685275)",
+            "Phosphorylates PLCG",
+            "May function as decoy receptor for VEGFA",
+            "May function as decoy receptor for VEGFA",
+            "May function as decoy receptor for VEGFA",
+            "Has a truncated kinase domain; it increases phosphorylation of SRC at 'Tyr-418' by unknown means and promotes tumor cell invasion"
+          ],
+          "uniprot_url": "https://www.uniprot.org/uniprotkb/P17948/entry"
+        }
+      },
+      "b": {
+        "id": "P35968",
+        "grupo_quinase": "TK",
+        "tamanho": 1356,
+        "info": {
+          "nome": "Vascular endothelial growth factor receptor 2",
+          "gene": "KDR",
+          "tamanho": 1356,
+          "familia_uniprot": [
+            "Belongs to the protein kinase superfamily. Tyr protein kinase family. CSF-1/PDGF receptor subfamily"
+          ],
+          "dominios": [
+            {
+              "nome": "Ig-like C2-type 1",
+              "inicio": 46,
+              "fim": 110
+            },
+            {
+              "nome": "Ig-like C2-type 2",
+              "inicio": 141,
+              "fim": 207
+            },
+            {
+              "nome": "Ig-like C2-type 3",
+              "inicio": 224,
+              "fim": 320
+            },
+            {
+              "nome": "Ig-like C2-type 4",
+              "inicio": 328,
+              "fim": 414
+            },
+            {
+              "nome": "Ig-like C2-type 5",
+              "inicio": 421,
+              "fim": 548
+            },
+            {
+              "nome": "Ig-like C2-type 6",
+              "inicio": 551,
+              "fim": 660
+            },
+            {
+              "nome": "Ig-like C2-type 7",
+              "inicio": 667,
+              "fim": 753
+            },
+            {
+              "nome": "Protein kinase",
+              "inicio": 834,
+              "fim": 1162
+            }
+          ],
+          "funcao": [
+            "Tyrosine-protein kinase that acts as a cell-surface receptor for VEGFA, VEGFC and VEGFD. Plays an essential role in the regulation of angiogenesis, vascular development, vascular permeability, and embryonic hematopoiesis. Promotes proliferation, survival, migration and differentiation of endothelial cells. Promotes reorganization of the actin cytoskeleton. Isoforms lacking a transmembrane domain, such as isoform 2 and isoform 3, may function as decoy receptors for VEGFA, VEGFC and/or VEGFD. Isoform 2 plays an important role as negative regulator of VEGFA- and VEGFC-mediated lymphangiogenesis by limiting the amount of free VEGFA and/or VEGFC and preventing their binding to FLT4. Modulates FLT1 and FLT4 signaling by forming heterodimers. Binding of vascular growth factors to isoform 1 leads to the activation of several signaling cascades. Activation of PLCG1 leads to the production of the cellular signaling molecules diacylglycerol and inositol 1,4,5-trisphosphate and the activation of protein kinase C. Mediates activation of MAPK1/ERK2, MAPK3/ERK1 and the MAP kinase signaling pathway, as well as of the AKT1 signaling pathway. Mediates phosphorylation of PIK3R1, the regulatory subunit of phosphatidylinositol 3-kinase, reorganization of the actin cytoskeleton and activation of PTK2/FAK1. Required for VEGFA-mediated induction of NOS2 and NOS3, leading to the production of the signaling molecule nitric oxide (NO) by endothelial cells. Phosphorylates PLCG1. Promotes phosphorylation of FYN, NCK1, NOS3, PIK3R1, PTK2/FAK1 and SRC"
+          ],
+          "uniprot_url": "https://www.uniprot.org/uniprotkb/P35968/entry"
+        }
+      },
+      "cosseno": 0.99419,
+      "posicao_de_b_entre_vizinhos_de_a": 1,
+      "posicao_de_a_entre_vizinhos_de_b": 1,
+      "identidade_sequencia": 0.44,
+      "perfil_afinidade_kiba": {
+        "n_medidas_em_comum": 797,
+        "pearson_r": 0.756
+      }
+    }
+  ],
+  "contraexemplo": {
+    "motivo": "par mais proximo com grupos de quinase diferentes",
+    "a": {
+      "id": "P78527",
+      "grupo_quinase": "Fora da superfamília PK",
+      "tamanho": 4128,
+      "info": {
+        "nome": "DNA-dependent protein kinase catalytic subunit",
+        "gene": "PRKDC",
+        "tamanho": 4128,
+        "familia_uniprot": [
+          "Belongs to the PI3/PI4-kinase family"
+        ],
+        "dominios": [
+          {
+            "nome": "FAT",
+            "inicio": 2906,
+            "fim": 3539
+          },
+          {
+            "nome": "PI3K/PI4K catalytic",
+            "inicio": 3722,
+            "fim": 4053
+          },
+          {
+            "nome": "FATC",
+            "inicio": 4096,
+            "fim": 4128
+          }
+        ],
+        "funcao": [
+          "Serine/threonine-protein kinase that acts as a molecular sensor for DNA damage (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:33854234). Involved in DNA non-homologous end joining (NHEJ) required for double-strand break (DSB) repair and V(D)J recombination (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:33854234, PubMed:34352203). Must be bound to DNA to express its catalytic properties (PubMed:11955432). Promotes processing of hairpin DNA structures in V(D)J recombination by activation of the hairpin endonuclease artemis (DCLRE1C) (PubMed:11955432). Recruited by XRCC5 and XRCC6 to DNA ends and is required to (1) protect and align broken ends of DNA, thereby preventing their degradation, (2) and sequester the DSB for repair by NHEJ (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:15574326, PubMed:33854234). Acts as a scaffold protein to aid the localization of DNA repair proteins to the site of damage (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:15574326). The assembly of the DNA-PK complex at DNA ends is also required for the NHEJ ligation step (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:15574326). Found at the ends of chromosomes, suggesting a further role in the maintenance of telomeric stability and the prevention of chromosomal end fusion (By similarity). Also involved in modulation of transcription (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:15574326). As part of the DNA-PK complex, involved in the early steps of ribosome assembly by promoting the processing of precursor rRNA into mature 18S rRNA in the small-subunit processome (PubMed:32103174). Binding to U3 small nucleolar RNA, recruits PRKDC and XRCC5/Ku86 to the small-subunit processome (PubMed:32103174). Recognizes the substrate consensus sequence [ST]-Q (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:15574326). Phosphorylates 'Ser-139' of histone variant H2AX, thereby regulating DNA damage response mechanism (PubMed:14627815, PubMed:16046194). Phosphorylates ASF1A, DCLRE1C, c-Abl/ABL1, histone H1, HSPCA, c-jun/JUN, p53/TP53, PARP1, POU2F1, DHX9, FH, SRF, NHEJ1/XLF, XRCC1, XRCC4, XRCC5, XRCC6, WRN, MYC and RFA2 (PubMed:10026262, PubMed:10467406, PubMed:11889123, PubMed:12509254, PubMed:14599745, PubMed:14612514, PubMed:14704337, PubMed:15177042, PubMed:1597196, PubMed:16397295, PubMed:18644470, PubMed:2247066, PubMed:2507541, PubMed:26237645, PubMed:26666690, PubMed:28712728, PubMed:29478807, PubMed:30247612, PubMed:8407951, PubMed:8464713, PubMed:9139719, PubMed:9362500). Can phosphorylate C1D not only in the presence of linear DNA but also in the presence of supercoiled DNA (PubMed:9679063). Ability to phosphorylate p53/TP53 in the presence of supercoiled DNA is dependent on C1D (PubMed:9363941). Acts as a regulator of the phosphatidylinositol 3-kinase/protein kinase B signal transduction by mediating phosphorylation of 'Ser-473' of protein kinase B (PKB/AKT1, PKB/AKT2, PKB/AKT3), promoting their activation (PubMed:15262962). Contributes to the determination of the circadian period length by antagonizing phosphorylation of CRY1 'Ser-588' and increasing CRY1 protein stability, most likely through an indirect mechanism (By similarity). Plays a role in the regulation of DNA virus-mediated innate immune response by assembling into the HDP-RNP complex, a complex that serves as a platform for IRF3 phosphorylation and subsequent innate immune response activation through the cGAS-STING pathway (PubMed:28712728). Also regulates the cGAS-STING pathway by catalyzing phosphorylation of CGAS, thereby impairing CGAS oligomerization and activation (PubMed:33273464). Also regulates the cGAS-STING pathway by mediating phosphorylation of PARP1 (PubMed:35460603)"
+        ],
+        "uniprot_url": "https://www.uniprot.org/uniprotkb/P78527/entry"
+      }
+    },
+    "b": {
+      "id": "Q5S007",
+      "grupo_quinase": "TKL",
+      "tamanho": 2527,
+      "info": {
+        "nome": "Leucine-rich repeat serine/threonine-protein kinase 2",
+        "gene": "LRRK2",
+        "tamanho": 2527,
+        "familia_uniprot": [
+          "Belongs to the protein kinase superfamily. TKL Ser/Thr protein kinase family"
+        ],
+        "dominios": [
+          {
+            "nome": "Roc",
+            "inicio": 1328,
+            "fim": 1511
+          },
+          {
+            "nome": "COR",
+            "inicio": 1546,
+            "fim": 1740
+          },
+          {
+            "nome": "Protein kinase",
+            "inicio": 1879,
+            "fim": 2138
+          }
+        ],
+        "funcao": [
+          "Serine/threonine-protein kinase which phosphorylates a broad range of proteins involved in multiple processes such as neuronal plasticity, innate immunity, autophagy, and vesicle trafficking (PubMed:17114044, PubMed:20949042, PubMed:21850687, PubMed:22012985, PubMed:23395371, PubMed:24687852, PubMed:25201882, PubMed:26014385, PubMed:26824392, PubMed:27830463, PubMed:28720718, PubMed:29125462, PubMed:29127255, PubMed:29212815, PubMed:30398148, PubMed:30635421). Is a key regulator of RAB GTPases by regulating the GTP/GDP exchange and interaction partners of RABs through phosphorylation (PubMed:26824392, PubMed:28720718, PubMed:29125462, PubMed:29127255, PubMed:29212815, PubMed:30398148, PubMed:30635421). Phosphorylates RAB3A, RAB3B, RAB3C, RAB3D, RAB5A, RAB5B, RAB5C, RAB8A, RAB8B, RAB10, RAB12, RAB29, RAB35, and RAB43 (PubMed:23395371, PubMed:26824392, PubMed:28720718, PubMed:29125462, PubMed:29127255, PubMed:29212815, PubMed:30398148, PubMed:30635421, PubMed:38127736). Regulates the RAB3IP-catalyzed GDP/GTP exchange for RAB8A through the phosphorylation of 'Thr-72' on RAB8A (PubMed:26824392). Inhibits the interaction between RAB8A and GDI1 and/or GDI2 by phosphorylating 'Thr-72' on RAB8A (PubMed:26824392). Regulates primary ciliogenesis through phosphorylation of RAB8A and RAB10, which promotes SHH signaling in the brain (PubMed:29125462, PubMed:30398148). Together with RAB29, plays a role in the retrograde trafficking pathway for recycling proteins, such as mannose-6-phosphate receptor (M6PR), between lysosomes and the Golgi apparatus in a retromer-dependent manner (PubMed:23395371). Regulates neuronal process morphology in the intact central nervous system (CNS) (PubMed:17114044). Plays a role in synaptic vesicle trafficking (PubMed:24687852). Plays an important role in recruiting SEC16A to endoplasmic reticulum exit sites (ERES) and in regulating ER to Golgi vesicle-mediated transport and ERES organization (PubMed:25201882). Positively regulates autophagy through a calcium-dependent activation of the CaMKK/AMPK signaling pathway (PubMed:22012985). The process involves activation of nicotinic acid adenine dinucleotide phosphate (NAADP) receptors, increase in lysosomal pH, and calcium release from lysosomes (PubMed:22012985). Phosphorylates PRDX3 (PubMed:21850687). By phosphorylating APP on 'Thr-743', which promotes the production and the nuclear translocation of the APP intracellular domain (AICD), regulates dopaminergic neuron apoptosis (PubMed:28720718). Acts as a positive regulator of innate immunity by mediating phosphorylation of RIPK2 downstream of NOD1 and NOD2, thereby enhancing RIPK2 activation (PubMed:27830463). Independent of its kinase activity, inhibits the proteasomal degradation of MAPT, thus promoting MAPT oligomerization and secretion (PubMed:26014385). In addition, has GTPase activity via its Roc domain which regulates LRRK2 kinase activity (PubMed:18230735, PubMed:26824392, PubMed:28720718, PubMed:29125462, PubMed:29212815). Recruited by RAB29/RAB7L1 to overloaded lysosomes where it phosphorylates and stabilizes RAB8A and RAB10 which promote lysosomal content release and suppress lysosomal enlargement through the EHBP1 and EHBP1L1 effector proteins (PubMed:30209220, PubMed:38227290)"
+        ],
+        "uniprot_url": "https://www.uniprot.org/uniprotkb/Q5S007/entry"
+      }
+    },
+    "cosseno": 0.99337,
+    "posicao_de_b_entre_vizinhos_de_a": 2,
+    "posicao_de_a_entre_vizinhos_de_b": 1,
+    "identidade_sequencia": 0.158,
+    "perfil_afinidade_kiba": {
+      "n_medidas_em_comum": 1,
+      "pearson_r": null
+    }
+  },
+  "contraste": {
+    "motivo": "contraste: par menos similar",
+    "a": {
+      "id": "P45984",
+      "grupo_quinase": "CMGC",
+      "tamanho": 424,
+      "info": {
+        "nome": "Mitogen-activated protein kinase 9",
+        "gene": "MAPK9",
+        "tamanho": 424,
+        "familia_uniprot": [
+          "Belongs to the protein kinase superfamily. CMGC Ser/Thr protein kinase family. MAP kinase subfamily"
+        ],
+        "dominios": [
+          {
+            "nome": "Protein kinase",
+            "inicio": 26,
+            "fim": 321
+          }
+        ],
+        "funcao": [
+          "Serine/threonine-protein kinase involved in various processes such as cell proliferation, differentiation, migration, transformation and programmed cell death (PubMed:10376527, PubMed:15805466, PubMed:17525747, PubMed:19675674, PubMed:20595622, PubMed:21364637, PubMed:22441692, PubMed:34048572). Extracellular stimuli such as pro-inflammatory cytokines or physical stress stimulate the stress-activated protein kinase/c-Jun N-terminal kinase (SAP/JNK) signaling pathway. In this cascade, two dual specificity kinases MAP2K4/MKK4 and MAP2K7/MKK7 phosphorylate and activate MAPK9/JNK2 (PubMed:10376527, PubMed:15805466, PubMed:17525747, PubMed:19675674, PubMed:20595622, PubMed:21364637, PubMed:22441692, PubMed:34048572). In turn, MAPK9/JNK2 phosphorylates a number of transcription factors, primarily components of AP-1 such as JUN and ATF2 and thus regulates AP-1 transcriptional activity (PubMed:10376527). In response to oxidative or ribotoxic stresses, inhibits rRNA synthesis by phosphorylating and inactivating the RNA polymerase 1-specific transcription initiation factor RRN3 (PubMed:15805466). Promotes stressed cell apoptosis by phosphorylating key regulatory factors including TP53 and YAP1 (PubMed:17525747, PubMed:21364637). In T-cells, MAPK8 and MAPK9 are required for polarized differentiation of T-helper cells into Th1 cells (PubMed:19290929). Upon T-cell receptor (TCR) stimulation, is activated by CARMA1, BCL10, MAP2K7 and MAP3K7/TAK1 to regulate JUN protein levels (PubMed:19290929). Plays an important role in the osmotic stress-induced epithelial tight-junctions disruption (PubMed:20595622). When activated, promotes beta-catenin/CTNNB1 degradation and inhibits the canonical Wnt signaling pathway (PubMed:19675674). Also participates in neurite growth in spiral ganglion neurons (By similarity). Phosphorylates the CLOCK-BMAL1 heterodimer and plays a role in the regulation of the circadian clock (PubMed:22441692). Phosphorylates POU5F1, which results in the inhibition of POU5F1's transcriptional activity and enhances its proteasomal degradation (By similarity). Phosphorylates ALKBH5 in response to reactive oxygen species (ROS), promoting ALKBH5 sumoylation and inactivation (PubMed:34048572)",
+          "MAPK9 isoforms display different binding patterns: alpha-1 and alpha-2 preferentially bind to JUN, whereas beta-1 and beta-2 bind to ATF2. However, there is no correlation between binding and phosphorylation, which is achieved at about the same efficiency by all isoforms. JUNB is not a substrate for JNK2 alpha-2, and JUND binds only weakly to it"
+        ],
+        "uniprot_url": "https://www.uniprot.org/uniprotkb/P45984/entry"
+      }
+    },
+    "b": {
+      "id": "P78527",
+      "grupo_quinase": "Fora da superfamília PK",
+      "tamanho": 4128,
+      "info": {
+        "nome": "DNA-dependent protein kinase catalytic subunit",
+        "gene": "PRKDC",
+        "tamanho": 4128,
+        "familia_uniprot": [
+          "Belongs to the PI3/PI4-kinase family"
+        ],
+        "dominios": [
+          {
+            "nome": "FAT",
+            "inicio": 2906,
+            "fim": 3539
+          },
+          {
+            "nome": "PI3K/PI4K catalytic",
+            "inicio": 3722,
+            "fim": 4053
+          },
+          {
+            "nome": "FATC",
+            "inicio": 4096,
+            "fim": 4128
+          }
+        ],
+        "funcao": [
+          "Serine/threonine-protein kinase that acts as a molecular sensor for DNA damage (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:33854234). Involved in DNA non-homologous end joining (NHEJ) required for double-strand break (DSB) repair and V(D)J recombination (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:33854234, PubMed:34352203). Must be bound to DNA to express its catalytic properties (PubMed:11955432). Promotes processing of hairpin DNA structures in V(D)J recombination by activation of the hairpin endonuclease artemis (DCLRE1C) (PubMed:11955432). Recruited by XRCC5 and XRCC6 to DNA ends and is required to (1) protect and align broken ends of DNA, thereby preventing their degradation, (2) and sequester the DSB for repair by NHEJ (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:15574326, PubMed:33854234). Acts as a scaffold protein to aid the localization of DNA repair proteins to the site of damage (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:15574326). The assembly of the DNA-PK complex at DNA ends is also required for the NHEJ ligation step (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:15574326). Found at the ends of chromosomes, suggesting a further role in the maintenance of telomeric stability and the prevention of chromosomal end fusion (By similarity). Also involved in modulation of transcription (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:15574326). As part of the DNA-PK complex, involved in the early steps of ribosome assembly by promoting the processing of precursor rRNA into mature 18S rRNA in the small-subunit processome (PubMed:32103174). Binding to U3 small nucleolar RNA, recruits PRKDC and XRCC5/Ku86 to the small-subunit processome (PubMed:32103174). Recognizes the substrate consensus sequence [ST]-Q (PubMed:11955432, PubMed:12649176, PubMed:14734805, PubMed:15574326). Phosphorylates 'Ser-139' of histone variant H2AX, thereby regulating DNA damage response mechanism (PubMed:14627815, PubMed:16046194). Phosphorylates ASF1A, DCLRE1C, c-Abl/ABL1, histone H1, HSPCA, c-jun/JUN, p53/TP53, PARP1, POU2F1, DHX9, FH, SRF, NHEJ1/XLF, XRCC1, XRCC4, XRCC5, XRCC6, WRN, MYC and RFA2 (PubMed:10026262, PubMed:10467406, PubMed:11889123, PubMed:12509254, PubMed:14599745, PubMed:14612514, PubMed:14704337, PubMed:15177042, PubMed:1597196, PubMed:16397295, PubMed:18644470, PubMed:2247066, PubMed:2507541, PubMed:26237645, PubMed:26666690, PubMed:28712728, PubMed:29478807, PubMed:30247612, PubMed:8407951, PubMed:8464713, PubMed:9139719, PubMed:9362500). Can phosphorylate C1D not only in the presence of linear DNA but also in the presence of supercoiled DNA (PubMed:9679063). Ability to phosphorylate p53/TP53 in the presence of supercoiled DNA is dependent on C1D (PubMed:9363941). Acts as a regulator of the phosphatidylinositol 3-kinase/protein kinase B signal transduction by mediating phosphorylation of 'Ser-473' of protein kinase B (PKB/AKT1, PKB/AKT2, PKB/AKT3), promoting their activation (PubMed:15262962). Contributes to the determination of the circadian period length by antagonizing phosphorylation of CRY1 'Ser-588' and increasing CRY1 protein stability, most likely through an indirect mechanism (By similarity). Plays a role in the regulation of DNA virus-mediated innate immune response by assembling into the HDP-RNP complex, a complex that serves as a platform for IRF3 phosphorylation and subsequent innate immune response activation through the cGAS-STING pathway (PubMed:28712728). Also regulates the cGAS-STING pathway by catalyzing phosphorylation of CGAS, thereby impairing CGAS oligomerization and activation (PubMed:33273464). Also regulates the cGAS-STING pathway by mediating phosphorylation of PARP1 (PubMed:35460603)"
+        ],
+        "uniprot_url": "https://www.uniprot.org/uniprotkb/P78527/entry"
+      }
+    },
+    "cosseno": 0.0161,
+    "posicao_de_b_entre_vizinhos_de_a": 228,
+    "posicao_de_a_entre_vizinhos_de_b": 228,
+    "identidade_sequencia": 0.046,
+    "perfil_afinidade_kiba": {
+      "n_medidas_em_comum": 2,
+      "pearson_r": null
+    }
+  }
+}
