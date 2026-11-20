@@ -5,7 +5,7 @@
     "n_pares_smiles_identicos": 75,
     "cosseno_minimo_entre_smiles_identicos": 0.9999993443489075,
     "cosseno_todos_pares": {
-      "media": 0.8945,
+      "media": 0.8943,
       "mediana": 0.9127,
       "minimo": 0.1792
     },

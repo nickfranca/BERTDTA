@@ -1,0 +1,61 @@
+{
+  "checkpoint": "seyonec/ChemBERTa-zinc-base-v1",
+  "revisao": "761d6a18cf99db371e0b43baf3e2d21b3e865a20",
+  "n_farmacos": 2111,
+  "max_len_drug": 512,
+  "reproducao_oficial_desvio_max": 0.0,
+  "cosseno_por_molecula": {
+    "media_com_especiais_x_media_sem_especiais": {
+      "n": 2111,
+      "mediana": 0.9989,
+      "media": 0.9987,
+      "minimo": 0.9878,
+      "maximo": 1.0,
+      "desvio_padrao": 0.001
+    },
+    "media_x_token_inicial": {
+      "n": 2111,
+      "mediana": 0.6626,
+      "media": 0.6605,
+      "minimo": 0.4904,
+      "maximo": 0.8679,
+      "desvio_padrao": 0.0603
+    }
+  },
+  "criterio": "maior = melhor em todas as medidas; nao se usa 'cosseno mais proximo de 1' porque nao existe vetor de referencia da molecula",
+  "resultados": [
+    {
+      "estrategia": "media dos tokens",
+      "dim": 768,
+      "tanimoto_vizinho_medio": 0.5181,
+      "tanimoto_aleatorio_medio": 0.1212,
+      "spearman_cosseno_x_tanimoto": 0.4019,
+      "perfil_kiba_vizinho_mediana": 0.6982,
+      "perfil_kiba_aleatorio_mediana": 0.1237,
+      "n_pares_com_perfil_vizinho": 1487,
+      "cosseno_medio_todos_os_pares": 0.8943
+    },
+    {
+      "estrategia": "media sem os tokens especiais",
+      "dim": 768,
+      "tanimoto_vizinho_medio": 0.517,
+      "tanimoto_aleatorio_medio": 0.1212,
+      "spearman_cosseno_x_tanimoto": 0.4036,
+      "perfil_kiba_vizinho_mediana": 0.7054,
+      "perfil_kiba_aleatorio_mediana": 0.1237,
+      "n_pares_com_perfil_vizinho": 1480,
+      "cosseno_medio_todos_os_pares": 0.8946
+    },
+    {
+      "estrategia": "token <s>",
+      "dim": 768,
+      "tanimoto_vizinho_medio": 0.4817,
+      "tanimoto_aleatorio_medio": 0.1212,
+      "spearman_cosseno_x_tanimoto": 0.1885,
+      "perfil_kiba_vizinho_mediana": 0.6623,
+      "perfil_kiba_aleatorio_mediana": 0.1237,
+      "n_pares_com_perfil_vizinho": 1438,
+      "cosseno_medio_todos_os_pares": 0.7651
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "n_farmacos": 2111,
+  "max_len_drug": 512,
+  "regua_externa": "fingerprints de Morgan sempre do SMILES canonico",
+  "criterio": "maior = melhor nas tres medidas",
+  "resultados": [
+    {
+      "estrategia": "A. zinc-base-v1 + canonico (atual)",
+      "dim": 768,
+      "tanimoto_vizinho_medio": 0.5181,
+      "tanimoto_aleatorio_medio": 0.1212,
+      "spearman_cosseno_x_tanimoto": 0.4019,
+      "perfil_kiba_vizinho_mediana": 0.6982,
+      "perfil_kiba_aleatorio_mediana": 0.1237,
+      "n_pares_com_perfil_vizinho": 1487,
+      "cosseno_medio_todos_os_pares": 0.8943,
+      "checkpoint": "seyonec/ChemBERTa-zinc-base-v1",
+      "revisao": "761d6a18cf99db371e0b43baf3e2d21b3e865a20",
+      "smiles": "canonico",
+      "estereoisomeros": {
+        "n_grupos": 32,
+        "n_farmacos": 75,
+        "n_pares": 75,
+        "cosseno_intragrupo_medio": 1.0,
+        "cosseno_intragrupo_minimo": 1.0,
+        "pares_ainda_identicos": 75
+      }
+    },
+    {
+      "estrategia": "B. zinc-base-v1 + isomerico",
+      "dim": 768,
+      "tanimoto_vizinho_medio": 0.5101,
+      "tanimoto_aleatorio_medio": 0.1212,
+      "spearman_cosseno_x_tanimoto": 0.4158,
+      "perfil_kiba_vizinho_mediana": 0.6915,
+      "perfil_kiba_aleatorio_mediana": 0.1237,
+      "n_pares_com_perfil_vizinho": 1495,
+      "cosseno_medio_todos_os_pares": 0.8825,
+      "checkpoint": "seyonec/ChemBERTa-zinc-base-v1",
+      "revisao": "761d6a18cf99db371e0b43baf3e2d21b3e865a20",
+      "smiles": "isomerico",
+      "estereoisomeros": {
+        "n_grupos": 32,
+        "n_farmacos": 75,
+        "n_pares": 75,
+        "cosseno_intragrupo_medio": 0.987498,
+        "cosseno_intragrupo_minimo": 0.906601,
+        "pares_ainda_identicos": 0
+      }
+    },
+    {
+      "estrategia": "C. PubChem10M + canonico",
+      "dim": 768,
+      "tanimoto_vizinho_medio": 0.5544,
+      "tanimoto_aleatorio_medio": 0.1212,
+      "spearman_cosseno_x_tanimoto": 0.4553,
+      "perfil_kiba_vizinho_mediana": 0.7381,
+      "perfil_kiba_aleatorio_mediana": 0.1237,
+      "n_pares_com_perfil_vizinho": 1547,
+      "cosseno_medio_todos_os_pares": 0.7972,
+      "checkpoint": "seyonec/PubChem10M_SMILES_BPE_450k",
+      "revisao": "c18fccd09b3326bf2d4633412c256d7db872156d",
+      "smiles": "canonico",
+      "estereoisomeros": {
+        "n_grupos": 32,
+        "n_farmacos": 75,
+        "n_pares": 75,
+        "cosseno_intragrupo_medio": 1.0,
+        "cosseno_intragrupo_minimo": 1.0,
+        "pares_ainda_identicos": 75
+      }
+    },
+    {
+      "estrategia": "D. PubChem10M + isomerico",
+      "dim": 768,
+      "tanimoto_vizinho_medio": 0.5487,
+      "tanimoto_aleatorio_medio": 0.1212,
+      "spearman_cosseno_x_tanimoto": 0.4524,
+      "perfil_kiba_vizinho_mediana": 0.7338,
+      "perfil_kiba_aleatorio_mediana": 0.1237,
+      "n_pares_com_perfil_vizinho": 1554,
+      "cosseno_medio_todos_os_pares": 0.7933,
+      "checkpoint": "seyonec/PubChem10M_SMILES_BPE_450k",
+      "revisao": "c18fccd09b3326bf2d4633412c256d7db872156d",
+      "smiles": "isomerico",
+      "estereoisomeros": {
+        "n_grupos": 32,
+        "n_farmacos": 75,
+        "n_pares": 75,
+        "cosseno_intragrupo_medio": 0.974421,
+        "cosseno_intragrupo_minimo": 0.75898,
+        "pares_ainda_identicos": 0
+      }
+    }
+  ]
+}

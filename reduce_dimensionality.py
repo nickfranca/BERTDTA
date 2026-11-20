@@ -7,10 +7,18 @@ para analise exploratoria (ver README.md, secao "Proximos passos sugeridos").
 Pipeline por entidade (farmacos e proteinas sao processados separadamente --
 sao espacos de embedding diferentes, nao comparaveis diretamente):
     1. PCA sobre o embedding bruto (768d ChemBERTa / 1024d ProtBERT).
-       Serve como (a) sanity check linear rapido e (b) pre-processamento
-       (denoising + reducao de custo) antes do UMAP/t-SNE, seguindo a
-       recomendacao da propria documentacao do UMAP e a pratica usual em
-       pipelines de single-cell (Kobak & Berens, 2019).
+       Serve como (a) sanity check linear rapido e (b) reducao do custo
+       do UMAP/t-SNE, seguindo a recomendacao da documentacao do UMAP e a
+       pratica usual em pipelines de single-cell (Kobak & Berens, 2019).
+       CORRECAO (02/11/2026): antes este comentario dizia "denoising".
+       Era afirmacao sem respaldo -- nada no projeto mediu remocao de ruido.
+       O PCA aqui so barateia o UMAP/t-SNE.
+
+ATENCAO (decisao de 02/11/2026): nada deste script entra no caminho do
+modelo. As coordenadas 2D geradas aqui servem APENAS para figuras. O modelo
+de predicao de afinidade recebe os embeddings COMPLETOS (768d e 1024d), sem
+reducao. Por decisao da Nicole, os resultados deste script tambem NAO entram
+no texto do TCC; os arquivos ficam no disco. Ver NOTAS.md (02/11).
     2. UMAP sobre os componentes principais -> embedding 2D principal.
     3. t-SNE sobre os componentes principais -> embedding 2D de comparacao
        (McInnes et al., 2018; van der Maaten & Hinton, 2008).

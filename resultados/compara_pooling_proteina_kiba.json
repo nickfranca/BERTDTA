@@ -1,0 +1,20 @@
+{
+  "dataset": "kiba",
+  "checkpoint": "Rostlab/prot_bert",
+  "revisao": "7a894481acdc12202f0a415dd567f6cfdb698908",
+  "max_len_protein": 1000,
+  "n_proteinas": 229,
+  "reproducao_oficial_desvio_max": 0.0,
+  "cosseno_com_x_sem_especiais": {
+    "mediana": 0.999986,
+    "media": 0.999983,
+    "minimo": 0.999915,
+    "maximo": 1.0,
+    "desvio_padrao": 1.5e-05
+  },
+  "peso_dos_especiais_pct": {
+    "mediana": 0.322,
+    "maximo": 0.922
+  },
+  "proteina_mais_afetada": "Q00534"
+}

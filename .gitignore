@@ -4,3 +4,16 @@ __pycache__/
 .git/
 embeddings/
 kiba_raw/
+davis_raw/
+davis_proteinas.log
+fila_proteinas.log
+treino.log
+treino_400ep.log
+treino_cv5.log
+plano.log
+
+# scripts de orquestracao criados para sequenciar execucoes longas
+# (nao fazem parte do projeto; o que foi rodado esta registrado em NOTAS.md)
+fila.sh
+plano.sh
+proxima_etapa.sh
