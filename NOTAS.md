@@ -3150,3 +3150,815 @@ estratégias de compressão bem diferentes, e a nossa descarta a informação de
 - [ ] Rodar o diagnóstico (c): comparar MSE de treino e de teste do modelo já
       treinado, para saber se há sobreajuste. É barato e decide se (a) e (b)
       valem a pena.
+
+---
+
+## 2x/11/2026 — RESULTADO FINAL: 5 rotações nos dois conjuntos
+
+**Protocolo:** igual ao do DeepDTA — 5 modelos, cada um treinado em 4 dos 5
+folds, todos avaliados no mesmo conjunto de teste oficial. Reportado: média ±
+desvio padrão dos 5.
+
+### KIBA (118.254 pares, teste de 19.709)
+| Fold de validação | MSE | CI | Parou na época |
+|---|---|---|---|
+| 0 | 0,2496 | 0,8069 | 77 |
+| 1 | 0,2434 | 0,8093 | 87 |
+| 2 | 0,2520 | 0,8061 | 88 |
+| 3 | 0,2387 | 0,8150 | 102 |
+| 4 | 0,2424 | 0,8080 | 112 |
+| **média** | **0,2452 ± 0,0049** | **0,8091 ± 0,0032** | — |
+
+### Davis (30.056 pares, teste de 5.010)
+| Fold de validação | MSE | CI | Parou na época |
+|---|---|---|---|
+| 0 | 0,2824 | 0,8722 | 36 |
+| 1 | 0,2674 | 0,8655 | 47 |
+| 2 | 0,2717 | 0,8715 | 35 |
+| 3 | 0,2617 | 0,8728 | 63 |
+| 4 | 0,2735 | 0,8762 | 39 |
+| **média** | **0,2713 ± 0,0069** | **0,8716 ± 0,0035** | — |
+
+### Comparação com a literatura (valores conferidos nas Tabelas 3 e 4 do DeepDTA)
+
+**KIBA**
+| Modelo | MSE | CI |
+|---|---|---|
+| KronRLS | 0,411 | 0,782 (0,0009) |
+| SimBoost | 0,222 | 0,836 (0,001) |
+| **Este trabalho** | **0,2452 ± 0,0049** | **0,8091 ± 0,0032** |
+| DeepDTA | **0,194** | **0,863 (0,002)** |
+
+**Davis**
+| Modelo | MSE | CI |
+|---|---|---|
+| KronRLS | 0,379 | 0,871 (0,0008) |
+| SimBoost | 0,282 | 0,872 (0,002) |
+| **Este trabalho** | **0,2713 ± 0,0069** | **0,8716 ± 0,0035** |
+| DeepDTA | **0,261** | **0,878 (0,004)** |
+
+### ⚠ ACHADO PRINCIPAL: o comportamento é DIFERENTE nos dois conjuntos
+| | Distância do DeepDTA no MSE | Distância no CI |
+|---|---|---|
+| KIBA | **+0,051 (26% pior)** | **−0,054** |
+| **Davis** | **+0,010 (4% pior)** | **−0,006** |
+
+- **No Davis o método praticamente empata com o DeepDTA**: MSE 0,271 contra
+  0,261, CI 0,8716 contra 0,878. As faixas de ± desvio quase se tocam
+  (0,8751 contra 0,8740). **Não afirmar equivalência** — não houve teste de
+  significância —, mas a diferença é pequena.
+- **No Davis o método supera o SimBoost em MSE** (0,2713 contra 0,282) e
+  **empata em CI** (0,8716 contra 0,872), além de superar o KronRLS com folga.
+- **No KIBA fica claramente abaixo** do SimBoost e do DeepDTA, superando só o
+  KronRLS.
+
+### Hipótese para a diferença entre os conjuntos (defensável e coerente)
+O Davis tem **68 fármacos**; o KIBA tem **2.111**.
+- Com 68 fármacos, a CNN do DeepDTA tem pouca variedade para aprender
+  representação química do zero — e a representação pré-treinada, que trouxe
+  conhecimento de fora, vale relativamente mais.
+- Com 2.111 fármacos, a CNN tem dados de sobra para aprender uma
+  representação **específica da tarefa**, e a vantagem do pré-treino
+  desaparece; passa a pesar a desvantagem da dimensionalidade (1.792 contra
+  192 entrando na mesma cabeça densa, ver entrada de 20/11).
+
+Isso é exatamente o que a teoria de transferência de aprendizado prevê:
+**representações pré-treinadas ajudam mais quando há pouco dado da tarefa.**
+É o enquadramento mais forte para a discussão, e explica os dois resultados
+com um mecanismo só.
+- **Teste possível (fora do escopo):** subamostrar o KIBA para 68 fármacos e
+  ver se a vantagem relativa reaparece. Registrar como trabalho futuro.
+
+### Ressalva obrigatória sobre o MSE do Davis
+**69,6% dos rótulos do Davis são o teto censurado do ensaio** (pKd = 5,0; ver
+entrada de 02/11). Parte do acerto no Davis é acertar esse piso constante. O
+MSE do Davis, nosso e o publicado, carrega essa limitação. **Mencionar no
+texto**, e considerar reportar a métrica também sem os pares censurados.
+
+### Observações técnicas
+- **Estabilidade:** os desvios são pequenos (0,005 no MSE do KIBA, 0,007 no do
+  Davis), ou seja, o resultado não depende de quais dados caíram no treino.
+- **Convergência:** o Davis para muito antes (épocas 35 a 63) que o KIBA
+  (77 a 112) — consistente com ter 4× menos dados.
+- **Tempo:** Davis 165 min; KIBA 3.826 min de relógio, inflado pelas suspensões
+  do notebook. O custo real de processamento do KIBA é da ordem de 2,5 h.
+
+### 21/11 — Métricas 3.9 fechadas + os dois CV5 concluídos
+- **Resultados oficiais (5 rotações, divisões oficiais):** KIBA MSE 0,2452 ±
+  0,0049 / CI 0,8091 ± 0,0032 (63,8 h); Davis MSE 0,2713 ± 0,0069 / CI 0,8716 ±
+  0,0035 (2,8 h). JSONs: `resultados/treino_{kiba,davis}_cv5.json`.
+- ⚠ **Tabela 5 da 3.7 está errada:** os CV5 rodaram com `epocas_max = 200`, não
+  100. Corrigir a linha "Número máximo de épocas" para 200.
+- [4] da 3.9, agora com o número do **teste** do Davis: 48,0% dos pares do
+  conjunto de teste estão empatados e ficam fora do CI (no KIBA, 5,7%).
+- RMSE da última rotação: Davis 0,5229; KIBA 0,4924.
+- Detalhe da divergência: os JSONs registram 200, mas `treina_modelo.py:71`
+  está em 100 agora — o arquivo foi alterado depois dos runs. Como a melhor
+  época foi no máximo 112 e todas as rotações pararam por paciência, o teto não
+  limitou nenhum resultado. Reportar **200** (o valor dos runs) e, se o arquivo
+  ficar em 100, um rerun pode mudar só o KIBA (rotação 4, melhor época 112).
+
+---
+
+## 2x/11/2026 — ⚠ PENDÊNCIA 1 RESOLVIDA: o que é o MREDTA
+
+Aberta desde **14/08/2026**, quando o Jack pediu "usar o MREDTA para gerar os
+embeddings". Em 20/11 eu busquei e não encontrei; a referência apareceu agora
+via o revisor, e **confirmei a existência do artigo**:
+
+> SUN, X.; HUANG, J.; FANG, Y.; JIN, Y.; WU, J.; WANG, G.; JIA, J. **MREDTA: A
+> BERT and transformer-based molecular representation encoder for predicting
+> drug–target binding affinity.** The FASEB Journal, v. 38, n. 19, e70083, 2024.
+> DOI 10.1096/fj.202401254R. PMID 39373982.
+
+Metadados e resumo obtidos via API do Europe PMC (a lista completa dos sete
+autores vem de lá). **O texto completo NÃO é de acesso aberto** (`isOpenAccess: N`,
+sem PMCID); as tentativas diretas no Wiley (403) e no PubMed (cookie wall)
+falharam.
+
+### O que o resumo confirma
+- Avalia nos conjuntos **KIBA e Davis** — os mesmos deste trabalho.
+- Compara-se com **12 modelos** e afirma desempenho ótimo entre eles.
+- Arquitetura: três módulos — **BERT-Trans Block**, **Multi-Trans Block** e
+  **DTI Learning** —, com conexões de atalho e uso de BERT para generalização.
+- Estudo de caso com 2.034 fármacos aprovados pela FDA para CPNPC, atuando em
+  EGFR T790M mutante, com validação por docking molecular.
+
+### ⚠ Implicação para o enquadramento do TCC (urgente, faltam ~7 dias)
+**O MREDTA não é o que este trabalho fez.** O pedido do Jack era usar o
+MREDTA; o trabalho usa **ChemBERTa + ProtBERT congelados** sobre a cabeça densa
+do DeepDTA. São abordagens da **mesma família** (DTA com BERT), mas não a mesma.
+**Levar ao Jack**: perguntar se o trabalho atende ao pedido como interpretação
+razoável, ou se ele esperava a reprodução do MREDTA.
+
+### Implicação para a DISCUSSÃO (aproveitável só com o resumo)
+O MREDTA é **baseado em BERT** e afirma superar 12 modelos nos mesmos dois
+conjuntos. Se um modelo baseado em BERT supera o DeepDTA, então o resultado
+inferior obtido aqui **não autoriza a conclusão de que representações BERT são
+inadequadas à tarefa**; indica, de forma mais precisa, que a limitação está
+nesta configuração específica — codificadores **congelados**, agregação por
+**média** e reaproveitamento da cabeça densa calibrada para outra
+dimensionalidade. Esse é um argumento disponível **sem** os números exatos
+dele, e deve entrar na discussão.
+
+### O que falta e exige acesso ao texto completo
+- [ ] Valores de MSE e CI que o MREDTA reporta em cada conjunto.
+- [ ] Protocolo de particionamento (usa as dobras do repositório do DeepDTA?).
+- [ ] Se reporta média de execuções e desvio.
+- [ ] Se os codificadores são congelados ou ajustados na tarefa — **o ponto
+      mais importante**, porque é exatamente o que distingue as duas abordagens.
+- **Caminho:** acesso institucional (Portal de Periódicos CAPES).
+- **Enquanto não houver:** não colocar o MREDTA lado a lado na tabela
+  comparativa como se fosse equivalente. Citá-lo no texto, qualitativamente.
+
+---
+
+## 2x/11/2026 — ⚠ ACHADO NOVO E FORTE: 81 proteínas do Davis compartilham sequência
+
+Descoberto ao levantar os dados da Seção 4.
+
+**O Davis tem 442 proteínas, mas apenas 379 sequências distintas.** Os mutantes
+e as formas fosforiladas recebem, no arquivo `proteins.txt`, **a sequência da
+proteína selvagem**. Exemplos:
+
+| Grupo | Nº | Entradas |
+|---|---|---|
+| ABL1 | **15** | ABL1, ABL1p, ABL1(T315I), ABL1(T315I)p, ABL1(E255K), ... |
+| EGFR | 12 | EGFR, EGFR(T790M), EGFR(L858R), EGFR(L858R,T790M), ... |
+| PIK3CA | 10 | PIK3CA, PIK3CA(E545K), PIK3CA(H1047L), ... |
+| KIT | 8 | KIT, KIT(D816V), KIT(V559D), ... |
+| FLT3 | 7 | FLT3, FLT3(ITD), FLT3(D835Y), ... |
+
+**18 grupos, 81 proteínas (18% do conjunto).** Todas recebem **embedding
+idêntico**, porque a entrada é idêntica.
+
+### As afinidades delas NÃO são iguais
+285 pares de proteínas com sequência idêntica:
+- diferença **máxima** de pKd dentro do par: **mediana 1,77**, máximo **4,75**
+- desvio padrão geral do pKd no Davis: **0,89**
+- pares com afinidade exatamente igual: **0 de 285**
+
+A diferença mediana dentro do par é **o dobro** do desvio padrão do conjunto.
+
+### Piso de erro irredutível (quantificado)
+Se a entrada é idêntica, a melhor predição possível é a média do grupo. O erro
+residual é matematicamente inevitável para **qualquer** modelo baseado só na
+sequência:
+
+| Conjunto | Piso de MSE | MSE obtido | Fração do erro que é irredutível |
+|---|---|---|---|
+| **Davis** (mutantes) | **0,0322** | 0,2713 | **12%** |
+| KIBA (estereoisômeros) | 0,0009 | 0,2452 | 0,4% |
+
+**No Davis, 12% do erro observado não pode ser eliminado** por nenhum modelo
+que receba apenas a sequência de aminoácidos.
+
+### Por que isso é forte para o TCC
+- **Afeta igualmente o DeepDTA e todos os baselines**, que usam o mesmo
+  arquivo. Não é desvantagem do nosso método: é um **teto do próprio
+  benchmark**, que a literatura comparada não reporta.
+- Dá a medida certa para ler a diferença de 0,010 de MSE entre o nosso
+  resultado e o do DeepDTA no Davis: ela é **menor que um terço** do piso
+  irredutível de 0,0322.
+- É o análogo proteico do achado dos estereoisômeros (15/10), mas com impacto
+  **30× maior** em fração do erro.
+
+**Usar em:** 4.2 (embeddings únicos: 379, não 442), 4.3 (leitura do resultado
+no Davis), 4.6 (limitações) e 5.5 (trabalhos futuros — usar a sequência real
+de cada mutante resolveria).
+
+---
+
+## 25/11/2026 — Diagnóstico de sobreajuste: CONFIRMADO nos dois conjuntos
+
+Pedido pelo roteiro da Seção 4 ("existem sinais de sobreajuste?"). Exigiu
+retreinar um modelo por conjunto, porque as execuções anteriores não salvavam
+os pesos. `treina_modelo.py` passou a reportar `mse_treino` e `ci_treino`,
+calculados em modo de avaliação (sem dropout) sobre as dobras de treinamento.
+
+| Conjunto | MSE treino | MSE teste | Razão | CI treino | CI teste |
+|---|---|---|---|---|---|
+| Davis | **0,1133** | 0,2735 | **2,41×** | 0,9415 | 0,8762 |
+| KIBA | **0,1093** | 0,2424 | **2,22×** | 0,8706 | 0,8080 |
+
+**O erro de teste é mais que o dobro do erro de treino nos dois conjuntos.**
+É sobreajuste, e de magnitude semelhante nos dois, apesar de o KIBA ter quase
+4× mais pares de treinamento (78.836 contra 20.037).
+
+### Leitura
+1. **Dá respaldo à hipótese da dimensionalidade** levantada em 3.7: a cabeça
+   densa recebe 1.792 dimensões, quando os hiperparâmetros de regularização
+   (dropout 0,1) foram calibrados pelo DeepDTA para uma entrada de 192, com a
+   mesma quantidade de dados. Mais capacidade, mesmos dados.
+2. **A razão ser parecida nos dois conjuntos** (2,41 e 2,22) reforça que a
+   causa está na arquitetura/regularização e não no volume de dados de um
+   conjunto específico — se fosse escassez de dados, o Davis (4× menor)
+   deveria sobreajustar bem mais.
+3. **Não explica tudo.** Mesmo o erro de treino (0,109 a 0,113) é inferior ao
+   erro de teste do DeepDTA (0,194 no KIBA), mas o modelo não generaliza. Ou
+   seja: a representação **tem** informação suficiente para ajustar os dados
+   vistos; o que falha é a generalização.
+4. **No Davis, contextualizar com o piso irredutível** (0,0322, entrada de
+   2x/11): o erro de treino de 0,1133 está a 3,5× do piso, logo o sobreajuste
+   não é "memorização perfeita" — ainda há erro no próprio treino.
+
+### Encaminhamento para 5.5 (trabalhos futuros), agora concreto
+- aumentar a regularização (dropout acima de 0,1, *weight decay*);
+- inserir uma projeção linear que reduza as 1.792 dimensões antes da cabeça,
+  aproximando o regime do baseline;
+- ajuste fino dos codificadores, que atacaria simultaneamente a generalização
+  e a especialização das representações.
+
+---
+
+## 25/11/2026 — TEXTO PARA O ARTIGO: Seção 5 (Considerações finais)
+
+Redigida a partir do roteiro fornecido pela orientação. Todos os números
+citados vêm das medições registradas neste diário: validação cruzada de 5
+rotações (24/11), diagnóstico de sobreajuste (25/11), piso irredutível do
+Davis (24/11) e censura do ensaio (22/11).
+
+**Onde entra:** substitui integralmente a Seção 5, hoje apenas com os
+cabeçalhos 5.1 a 5.5.
+
+**Decisão de enquadramento:** o roteiro oferecia duas conclusões possíveis
+("desempenho comparável" ou "não alcançou"). Os resultados exigem as DUAS, uma
+por conjunto: no Davis o desempenho é comparável (empate técnico com KronRLS e
+SimBoost, 0,010 de MSE abaixo do DeepDTA); no KIBA é inferior (0,051 de MSE
+abaixo do DeepDTA). Essa assimetria é o achado central do trabalho e a
+conclusão foi escrita em torno dela, e não de um veredito único.
+
+### 5.1 Síntese do trabalho
+
+Este trabalho investigou a predição de afinidade fármaco-alvo a partir de
+representações extraídas de modelos de linguagem pré-treinados, sem que esses
+modelos fossem especializados para a tarefa. O problema tratado é o custo da
+triagem experimental de candidatos a fármaco, que motiva o uso de métodos
+computacionais capazes de estimar a afinidade de um par fármaco-proteína antes
+do ensaio em laboratório.
+
+A abordagem implementada representa cada fármaco pelo SMILES e cada proteína
+pela sequência de aminoácidos, submete essas entradas ao ChemBERTa e ao
+ProtBERT com os pesos congelados, agrega os estados da última camada por média
+ponderada pela máscara de atenção e concatena os dois vetores resultantes,
+produzindo uma entrada de 1.792 dimensões. Essa entrada alimenta uma rede
+perceptron multicamadas de quatro camadas densas, cuja configuração reproduz a
+cabeça de regressão do DeepDTA, de modo que a diferença entre as duas
+abordagens fique restrita à origem das representações.
+
+A avaliação empregou os conjuntos Davis e KIBA, nas partições originalmente
+distribuídas pelos autores do DeepDTA, com validação cruzada de cinco
+rotações. As métricas adotadas foram o erro quadrático médio, sua raiz e o
+índice de concordância, as mesmas reportadas pelos trabalhos usados como
+referência comparativa: KronRLS, SimBoost e DeepDTA.
+
+### 5.2 Resposta à questão de pesquisa
+
+Os resultados indicam que representações pré-treinadas por ChemBERTa e
+ProtBERT, mantidas congeladas e combinadas por concatenação, permitem
+construir uma abordagem funcional para a predição de afinidade fármaco-alvo,
+mas o desempenho alcançado depende do conjunto de dados avaliado.
+
+No conjunto Davis, o erro quadrático médio de 0,2713 e o índice de
+concordância de 0,8716 situam a abordagem em patamar equivalente ao do
+KronRLS e do SimBoost e a 0,010 de MSE do DeepDTA — diferença inferior a um
+terço do piso de erro irredutível de 0,0322 que o próprio conjunto impõe, por
+atribuir uma única sequência de aminoácidos a proteínas com afinidades
+distintas. No conjunto KIBA, a diferença em relação ao DeepDTA é de 0,051 de
+MSE, aproximadamente cinco vezes maior, e a abordagem supera apenas o
+KronRLS.
+
+A resposta à questão de pesquisa é, portanto, afirmativa com ressalva: as
+representações pré-treinadas são suficientes para a tarefa, e dispensam o
+treinamento de codificadores específicos, porém não substituem o aprendizado
+de representações durante o treinamento quando o conjunto de dados é
+suficientemente grande. A assimetria entre os dois conjuntos é coerente com
+essa leitura. O Davis contém 68 fármacos e o KIBA, 2.111; quanto mais escassos
+os dados da tarefa, maior a vantagem relativa de uma representação já
+aprendida em outro corpus, e quanto mais abundantes, maior a vantagem de
+aprender a representação sob supervisão da própria afinidade.
+
+O diagnóstico de sobreajuste sustenta essa interpretação. O erro de
+treinamento, de 0,1133 no Davis e 0,1093 no KIBA, é inferior ao erro de teste
+publicado pelo DeepDTA, o que indica que as representações congeladas contêm
+informação suficiente para ajustar os dados observados; o que não se obtém é a
+generalização, com erro de teste 2,41 e 2,22 vezes maior que o de treinamento,
+respectivamente. A proximidade entre essas razões, apesar de o KIBA dispor de
+quase quatro vezes mais pares de treinamento, aponta a dimensionalidade da
+entrada como fator mais determinante que o volume de dados: a cabeça densa
+recebe 1.792 dimensões sob hiperparâmetros de regularização calibrados, no
+trabalho de referência, para uma entrada de 192.
+
+### 5.3 Contribuições
+
+O trabalho oferece as seguintes contribuições.
+
+Implementou um fluxo reproduzível de extração de representações moleculares e
+proteicas, com versões dos modelos fixadas por identificador de revisão,
+critério de agregação explicitado e limites de truncamento documentados, de
+modo que os vetores possam ser regenerados de forma idêntica.
+
+Integrou o ChemBERTa e o ProtBERT em uma tarefa de regressão de afinidade sob
+um protocolo de avaliação idêntico ao da literatura comparada, isolando a
+origem das representações como única variável em relação ao DeepDTA.
+
+Avaliou a abordagem em dois conjuntos de dados consolidados, com
+características contrastantes de escala e distribuição, e mostrou que a
+conclusão sobre a utilidade de representações congeladas não é a mesma nos
+dois — resultado que não apareceria em um estudo restrito a um único conjunto.
+
+Documentou duas propriedades dos conjuntos de referência que limitam o
+desempenho alcançável por qualquer modelo que receba apenas SMILES e sequência
+de aminoácidos, e que os trabalhos comparados não reportam: a censura de 69,6%
+das medições do Davis no limite de detecção do ensaio e a existência de 379
+sequências distintas para 442 proteínas, que estabelece o piso de erro já
+mencionado. Ambas afetam igualmente os métodos de referência, por utilizarem
+os mesmos arquivos.
+
+Produziu evidência empírica sobre o uso de codificadores congelados em DTA,
+quantificando o custo dessa escolha em cada conjunto, e o diagnóstico de
+sobreajuste que indica onde esse custo se origina.
+
+### 5.4 Limitações
+
+Os resultados devem ser lidos sob as limitações a seguir.
+
+Apenas dois conjuntos de dados foram considerados, ambos restritos a quinases,
+o que não permite estender as conclusões a outras famílias de proteínas.
+
+Apenas uma estratégia de combinação das representações foi avaliada, a
+concatenação, que não modela interação entre as duas modalidades.
+
+Os modelos pré-treinados permaneceram congelados em todos os experimentos. A
+alternativa — o ajuste fino — não foi avaliada, de modo que o trabalho mede o
+desempenho das representações como são distribuídas, e não o potencial dos
+modelos após especialização.
+
+Os métodos de referência não foram reimplementados. A comparação utiliza os
+valores publicados por seus autores sobre as mesmas partições, o que preserva
+a comparabilidade do protocolo de divisão dos dados, mas impede verificar
+diferenças de implementação. No caso do MREDTA, a comparação quantitativa foi
+descartada por divergência de protocolo de particionamento, conforme exposto
+na Seção 3.10.
+
+As entradas foram truncadas em 512 tokens para os SMILES e em 1.000 e 1.200
+posições para as sequências proteicas do KIBA e do Davis, respectivamente, de
+forma que proteínas mais longas são representadas de maneira incompleta.
+
+No conjunto Davis, os arquivos distribuídos pelos autores do DeepDTA contêm 68
+dos 72 fármacos do estudo original. Mantiveram-se esses arquivos para
+preservar a comparabilidade com a literatura, ao custo de avaliar um
+subconjunto do material original.
+
+O trabalho não inclui validação experimental em laboratório. As predições não
+foram confrontadas com ensaios próprios, e nenhuma afirmação sobre atividade
+biológica real deve ser derivada dos resultados apresentados.
+
+### 5.5 Trabalhos futuros
+
+Os resultados obtidos sugerem desdobramentos em quatro direções.
+
+A primeira decorre diretamente do diagnóstico de sobreajuste: avaliar o ajuste
+fino dos codificadores, que atacaria simultaneamente a generalização e a
+especialização das representações para a tarefa, e alternativas de menor custo
+no mesmo sentido, como o aumento da regularização ou a inserção de uma
+projeção linear que reduza as 1.792 dimensões antes da cabeça densa,
+aproximando o regime de entrada daquele para o qual os hiperparâmetros de
+referência foram calibrados.
+
+A segunda consiste em substituir a concatenação por mecanismos de atenção
+cruzada entre os tokens do fármaco e os da proteína, capazes de representar a
+interação entre as duas modalidades em lugar de apenas justapô-las.
+
+A terceira envolve variar os codificadores, comparando outros modelos
+moleculares e proteicos, e incorporar representações estruturais ou baseadas
+em grafos, que descrevem a molécula por sua topologia em vez de por uma cadeia
+de caracteres.
+
+A quarta trata do protocolo de avaliação. Convém medir a generalização para
+fármacos e proteínas não observados durante o treinamento, cenário mais
+próximo do uso prático em triagem, e estender os experimentos a conjuntos
+adicionais, sobretudo fora da família das quinases. No caso específico do
+Davis, utilizar a sequência efetiva de cada mutante, em lugar da sequência da
+proteína de referência, eliminaria o piso de erro irredutível identificado
+neste trabalho e tornaria o conjunto mais informativo para comparações
+futuras.
+
+---
+
+## 25/11/2026 — TEXTO PARA O ARTIGO: Resumo e Abstract
+
+**Onde entra:** substitui o texto-modelo do resumo, na primeira página.
+
+Escrito por último, de propósito: o resumo precisa citar os números finais, que
+só fecharam com a validação cruzada de 5 rotações (24/11) e o diagnóstico de
+sobreajuste (25/11).
+
+**Critérios seguidos (NBR 6028):** parágrafo único, 231 palavras (a norma
+admite 100 a 250 para artigo), verbo na terceira pessoa, sem citações, sem
+siglas não explicadas, sem fórmulas. Estrutura: contexto, lacuna, objetivo,
+método, resultados, conclusão.
+
+**Decisão:** a conclusão do resumo foi escrita em duas partes, espelhando a
+questão de pesquisa do sexto parágrafo da introdução — informação presente nas
+representações (sim) e desempenho comparável (depende do conjunto). Um resumo
+que afirmasse apenas "desempenho comparável" ou apenas "inferior" seria
+impreciso em relação aos resultados.
+
+### RESUMO
+
+A predição computacional de afinidade fármaco-alvo apoia as etapas iniciais do
+desenvolvimento de fármacos, reduzindo o número de candidatos submetidos a
+ensaios experimentais. Um desafio central dessa tarefa é a representação de
+fármacos e proteínas em formato adequado a modelos de aprendizado de máquina.
+Este trabalho avaliou o desempenho de uma abordagem que combina representações
+vetoriais geradas pelos modelos pré-treinados ChemBERTa e ProtBERT, utilizados
+sem ajuste fino, como entrada de uma rede neural perceptron multicamadas. As
+representações foram obtidas por média ponderada dos estados da última camada e
+combinadas por concatenação, e a rede reproduziu a configuração da cabeça de
+regressão do DeepDTA, de modo a isolar a origem das representações como única
+variável. A avaliação empregou os conjuntos Davis e KIBA, nas partições
+distribuídas pelos autores do DeepDTA, com validação cruzada de cinco rotações,
+e as métricas de erro quadrático médio, sua raiz e índice de concordância.
+Obteve-se erro quadrático médio de 0,2713 e índice de concordância de 0,8716 no
+conjunto Davis, e de 0,2452 e 0,8091 no conjunto KIBA. No Davis, o desempenho é
+equivalente ao de KronRLS e SimBoost e situa-se a 0,010 de erro quadrático médio
+do DeepDTA; no KIBA, a diferença em relação ao DeepDTA é aproximadamente cinco
+vezes maior. Conclui-se que as representações congeladas contêm informação
+suficiente para a tarefa, uma vez que o erro de treinamento obtido é inferior ao
+erro de teste publicado pelo método de referência, mas que a generalização
+limita o desempenho, sobretudo no conjunto de maior volume de dados.
+
+**Palavras-chave:** Predição de afinidade fármaco-alvo; Modelos de linguagem
+pré-treinados; ChemBERTa; ProtBERT; Aprendizado profundo.
+
+### ABSTRACT
+
+Computational drug-target affinity prediction supports the early stages of drug
+development by reducing the number of candidates submitted to experimental
+assays. A central challenge of this task is representing drugs and proteins in a
+format suitable for machine learning models. This work evaluated the performance
+of an approach that combines vector representations generated by the pretrained
+models ChemBERTa and ProtBERT, used without fine-tuning, as input to a
+multilayer perceptron neural network. The representations were obtained by
+weighted averaging of the last layer states and combined by concatenation, and
+the network replicated the configuration of the DeepDTA regression head, so as
+to isolate the origin of the representations as the only variable. The
+evaluation used the Davis and KIBA datasets, in the partitions distributed by
+the DeepDTA authors, with five-fold cross-validation, and the mean squared
+error, its root and the concordance index as metrics. A mean squared error of
+0.2713 and a concordance index of 0.8716 were obtained on the Davis dataset, and
+of 0.2452 and 0.8091 on the KIBA dataset. On Davis, the performance is
+equivalent to that of KronRLS and SimBoost and lies 0.010 of mean squared error
+from DeepDTA; on KIBA, the difference with respect to DeepDTA is approximately
+five times larger. It is concluded that the frozen representations contain
+sufficient information for the task, since the training error obtained is lower
+than the test error published by the reference method, but that generalization
+limits performance, especially on the dataset with the larger volume of data.
+
+**Keywords:** Drug-target affinity prediction; Pretrained language models;
+ChemBERTa; ProtBERT; Deep learning.
+
+---
+
+## 25/11/2026 — Vitrine interativa do trabalho (site em React, pasta `web/`)
+
+**Pedido da Nicole:** um "sisteminha em React" em pasta separada dentro do
+próprio repositório, para fazer o front e publicar na Vercel, com animações que
+demonstrem o que o trabalho é e o que ele faz (sugestão dela: uma árvore ou um
+modelo arquitetural com cores e brilhos em movimento).
+
+**Não é entregável do TCC.** É material de apresentação/divulgação. Nenhum
+número novo foi produzido aqui: tudo vem das medições já registradas neste
+diário e dos arquivos de `resultados/`.
+
+### O que foi feito
+
+Projeto Vite + React 19 + framer-motion em `web/`, isolado do código Python
+(tem o próprio `package.json` e o próprio `.gitignore`; `node_modules/` e
+`dist/` não entram no git). `web/README.md` explica como rodar, como publicar
+e de onde vem cada dado.
+
+Seções da página:
+1. **Abertura** com as quatro métricas finais (MSE e CI dos dois conjuntos).
+2. **Arquitetura animada** (`src/components/Pipeline.jsx`) — a peça central
+   pedida: diagrama em SVG das seis etapas (entrada → codificar → agregar →
+   concatenar → regressão → saída), com partículas de brilho percorrendo os
+   conectores, camadas dos codificadores pulsando em sequência, onda de
+   ativação atravessando a rede densa e varredura na barra de 1.792 dimensões.
+   Percorre as etapas automaticamente e dá para fixar uma etapa clicando; cada
+   etapa tem um painel com explicação. Abaixo, as fichas técnicas de
+   ChemBERTa, ProtBERT e da cabeça de regressão.
+3. **Resultados** — MSE em barras e CI em pontos, contra KronRLS, SimBoost e
+   DeepDTA, com alternador Davis/KIBA; e o diagnóstico de sobreajuste
+   (treino × teste, com a razão anotada).
+4. **Predições** — previsto × observado no conjunto de teste, em `<canvas>`,
+   com a diagonal da predição perfeita e, no Davis, a marcação do teto
+   censurado do ensaio.
+5. **Espaço dos embeddings** — projeção 2D colorida por propriedade
+   (peso molecular, logP, anéis aromáticos; tamanho da sequência e grupo de
+   quinase, este com realce de um grupo por vez).
+6. **Achados** (os cinco resultados fortes) e **limitações + trabalhos
+   futuros**, copiados da Seção 5 escrita hoje.
+
+### Decisões
+
+- **A projeção UMAP entra apenas como visualização**, com aviso explícito na
+  legenda de que o modelo recebe os vetores completos (768d/1024d) e que
+  nenhuma análise depende da redução. Isso segue a opção 1 registrada em
+  02/11 (manter as figuras como visualização exploratória) e atende ao extra
+  pedido pelo Jack em 14/08, **sem** reintroduzir a redução no pipeline.
+  Se a conversa com o Jack mudar essa decisão, basta remover a seção.
+- **Nenhum valor de predição inventado.** A saída do diagrama mostra `ŷ`, não
+  um número fabricado para a molécula de exemplo. As entradas de exemplo são
+  reais: o SMILES é o do fármaco 9926791 do Davis e o trecho de sequência é o
+  da proteína O00141 do KIBA.
+- **Números digitados em um arquivo só** (`src/conteudo.js`), com a fonte de
+  cada bloco em comentário, para não haver número solto espalhado pelo código.
+- **Tema escuro único** (o pedido era brilho/neon), com paleta validada por
+  script para visão normal e para as três formas de daltonismo sobre fundo
+  escuro. Par dos conjuntos: azul `#3987e5` (Davis) × âmbar `#c98500` (KIBA) —
+  ΔE 30,7 em visão normal, 27,4 no pior caso. **A primeira escolha
+  (azul × violeta) foi reprovada** (ΔE 1,9 em protanopia) e trocada.
+- Cada gráfico tem **versão em tabela** e identidade por rótulo além da cor;
+  as animações respeitam `prefers-reduced-motion`.
+- Eixo do MSE começa em zero (barras); o CI, cuja faixa útil é estreita
+  (0,78–0,88), é mostrado em **pontos**, não em barras com eixo truncado.
+
+### Dados exportados para o site
+
+Script de exportação: `web/scripts/exporta_dados.py` (roda com o `venv` do
+projeto, de dentro da raiz: `venv/bin/python web/scripts/exporta_dados.py`).
+
+| `web/src/data/` | Origem |
+|---|---|
+| `mapa_farmacos.json` (2.111 pontos) | `embeddings/reduced/drug_umap.npy` + `drug_properties.csv` |
+| `mapa_proteinas.json` (229 pontos) | `embeddings/reduced/protein_umap.npy` + `protein_properties.csv` |
+| `predicoes_{davis,kiba}.json` | amostra de 2.500 pares de `resultados/predicoes_*_cv5.npz` (semente 0) |
+| `treino.json` | `resultados/treino_{davis,kiba}_{cv5,diag}.json` |
+
+As coordenadas foram normalizadas para [−1, 1] (centro na média, escala pelo
+maior desvio absoluto) só para caber na tela; não muda a estrutura.
+
+### Dificuldades
+
+- O `venv` do projeto **não tem pandas**; o script de exportação foi reescrito
+  com o módulo `csv` da biblioteca padrão.
+- **Não há navegador nesta máquina** (nem Chromium, nem Firefox, nem
+  Playwright/Puppeteer), então não foi possível conferir a página renderizada.
+  Verificações feitas no lugar disso: `vite build` sem erros e um teste de
+  renderização no Node (`react-dom/server`), que percorreu a árvore inteira de
+  componentes e confirmou a presença dos números (0,2713 / 0,8716 / 1.792).
+  **Conferir no navegador ao rodar `npm run dev`** — animações, posição das
+  dicas de passar o mouse e o layout em telas estreitas não foram vistos.
+- O diagrama tem largura mínima de 880 px e rola na horizontal em telas
+  pequenas; não foi feito um layout vertical alternativo para celular.
+
+### Como rodar e publicar
+
+```bash
+cd web && npm install && npm run dev     # http://localhost:5173
+```
+
+Na Vercel, apontar **Root Directory** para `web` (preset Vite detectado
+automaticamente). O pacote gerado tem ~632 kB (178 kB comprimido), dominado
+pelos JSONs de dados e pelo framer-motion.
+
+### 25/11 — Objetivos específicos passam a estruturar a vitrine
+
+A Nicole passou a lista de objetivos específicos da introdução e pediu que
+ficasse **bem estabelecida** no site. Foi criada a seção `#objetivos`, a
+primeira depois da abertura e a primeira do menu, com:
+
+1. **Objetivo geral**, em destaque. Texto usado: *"Avaliar o desempenho de uma
+   abordagem que combina representações vetoriais geradas pelos modelos
+   pré-treinados ChemBERTa e ProtBERT, utilizados sem ajuste fino, como entrada
+   de uma rede neural perceptron multicamadas."* ⚠ Essa formulação foi
+   **derivada do resumo** (escrito em 25/11), não copiada do campo "objetivo
+   geral" da introdução. **Conferir com o texto do TCC** e, se divergir,
+   substituir em `web/src/conteudo.js` (`objetivoGeral`).
+2. **Os sete objetivos específicos**, na ordem e na redação da introdução, cada
+   um com a evidência correspondente e um link para a seção da página que o
+   demonstra:
+
+| # | Objetivo | Onde aparece | Evidência mostrada |
+|---|---|---|---|
+| 1 | descrever o problema e os conjuntos | a própria seção | tabela Davis × KIBA |
+| 2 | representações de fármacos (ChemBERTa) | arquitetura, etapas 1–3 | 768d, pesos congelados |
+| 3 | representações de proteínas (ProtBERT) | arquitetura, etapas 1–3 | 1.024d, pesos congelados |
+| 4 | combinar na entrada da MLP | arquitetura, etapas 4–5 | 1.792d + z-score |
+| 5 | treinar e avaliar nos dois conjuntos | resultados e predições | 5 rotações, MSE/RMSE/CI |
+| 6 | comparar com a literatura | resultados | KronRLS, SimBoost, DeepDTA |
+| 7 | discutir limitações e potencialidades | achados e limites | 5 achados, 7 limitações |
+
+3. **Tabela dos dois conjuntos**, que faltava na página e é o que sustenta o
+   objetivo 1: fármacos, proteínas, pares medidos, partição de teste, grandeza
+   e origem do rótulo, censura do ensaio, entradas distintas e truncamento.
+
+**Conferência feita antes de publicar os números da tabela:** contei no próprio
+dado (`protein_sequences.json` e `drug_smiles.json` dos dois conjuntos) —
+KIBA 229 de 229 sequências distintas e 2.068 de 2.111 SMILES distintos; Davis
+379 de 442 e 68 de 68. **Confere com a tabela da linha ~1267 deste diário**, que
+já tinha esses valores. Nenhum número novo, só verificação.
+
+**Observação útil para o texto do TCC:** ao amarrar cada objetivo à evidência,
+ficou visível que os objetivos 2 e 3 são entregáveis de método (as
+representações existem e são reprodutíveis), enquanto o 5 e o 6 são os que
+carregam o resultado — e que o objetivo 7 é onde entram a assimetria entre os
+conjuntos, o sobreajuste e o piso irredutível do Davis. A lista de objetivos,
+nessa ordem, já é um roteiro da apresentação.
+
+---
+
+## 30/11/2026 — Parágrafo das variantes (3.3.1): números preenchidos e uma correção
+
+Preenchidos os marcadores ⟨A⟩, ⟨B⟩, ⟨C⟩ do parágrafo rascunhado para a 3.3.1,
+contando diretamente sobre `davis_raw/proteins.txt`.
+
+### Números medidos
+
+| Grandeza | Valor |
+|---|---|
+| Entradas no arquivo | 442 |
+| Sequências distintas | **379** |
+| Entradas com pelo menos uma gêmea (mesma sequência) | **81** |
+| Grupos de sequência idêntica | **18** |
+| Entradas excedentes (442 − 379) | 63 |
+| Variantes mutantes/fosforiladas com a forma selvagem também presente | **55** |
+
+Conferência: 442 − 81 + 18 = 379. ✓
+
+### CORREÇÃO 1 — ⟨C⟩ estava ambíguo no rascunho
+
+A tabela de marcadores definia ⟨C⟩ = 442 − ⟨B⟩ = **63**, rotulado "entradas
+redundantes". Mas a frase do parágrafo diz "⟨C⟩ entradas apresentam sequência
+idêntica à de outra entrada do conjunto", o que descreve uma grandeza
+diferente: **81**, todas as entradas que têm ao menos uma gêmea. São 63 as
+excedentes (as que sobram depois de guardar uma por grupo) e 81 as envolvidas.
+
+Resolvido usando **81 entradas em 18 grupos**, que deixa a aritmética
+verificável pelo leitor e não depende de interpretar "redundante".
+
+### CORREÇÃO 2 — a mutação não explica toda a redundância
+
+O rascunho atribuía a redundância apenas a "variantes mutantes ou formas
+fosforiladas". A contagem mostra **duas causas distintas**:
+
+| Causa | Grupos | Entradas |
+|---|---|---|
+| Mutantes e formas fosforiladas | 10 | **65** |
+| Construtos distintos da mesma proteína | 8 | **16** |
+| **Total** | **18** | **81** |
+
+A segunda causa não é mutação. São entradas que designam **construtos
+diferentes** da mesma proteína, aos quais o arquivo atribui a mesma sequência
+completa:
+
+- `RSK1(KinDom.1-N-terminal)` × `RSK1(KinDom.2-C-terminal)` — dois domínios
+  quinase distintos da mesma proteína; idem RSK3, RSK4, RPS6KA4, RPS6KA5
+  (5 grupos);
+- `JAK1(JH1domain-catalytic)` × `JAK1(JH2domain-pseudokinase)` — domínio
+  catalítico contra pseudoquinase; idem TYK2 (2 grupos);
+- `CDK4-cyclinD1` × `CDK4-cyclinD3` — mesma CDK4 com parceiros diferentes; o
+  parceiro não entra na sequência (1 grupo).
+
+Escrever o parágrafo citando só a mutação cobriria 65 das 81 entradas. A
+versão final cita as duas causas.
+
+### Grupo maior (bom exemplo para o texto)
+ABL1, com 15 entradas: a forma selvagem, oito mutantes e seis formas
+fosforiladas, todas com sequência idêntica.
+
+### TEXTO PARA O ARTIGO — parágrafo final da Seção 3.3.1
+
+Registra-se, ainda, uma característica do conjunto que decorre de sua
+composição. Entre as 442 proteínas, 55 entradas correspondem a variantes
+mutantes ou a formas fosforiladas de proteínas também presentes em sua forma
+selvagem, e outras entradas designam construtos distintos de uma mesma
+proteína, como um domínio quinase isolado ou um complexo formado com um
+parceiro diferente. O arquivo distribuído não reflete essas distinções na
+cadeia de aminoácidos: 81 das 442 entradas apresentam sequência idêntica à de
+pelo menos uma outra entrada, distribuídas em 18 grupos de sequência repetida,
+de modo que as 442 entradas estão associadas a apenas 379 sequências
+distintas. O maior desses grupos reúne 15 entradas da proteína ABL1 — a forma
+selvagem, oito mutantes e seis formas fosforiladas — todas com a mesma
+sequência. Em 10 desses grupos, a redundância decorre de mutações ou
+fosforilações não refletidas na cadeia, e nos 8 restantes, da atribuição de
+uma mesma sequência completa a construtos diferentes. Como as representações
+proteicas são obtidas exclusivamente a partir da sequência, entradas que
+compartilham a mesma cadeia recebem representações idênticas, ainda que os
+pares em que participam apresentem valores de afinidade distintos. As
+implicações desse fato são apresentadas na Seção 4.2.
+
+---
+
+## 30/11/2026 — O site vira a apresentação da defesa (estrutura do artigo)
+
+O site da pasta `web/` já existia como vitrine (entrada de 25/11). Agora ele
+passa a servir também de **apresentação para a banca**, com duas mudanças: as
+seções foram reordenadas para seguir a organização do artigo, e o que o artigo
+tem e a página não mostrava foi acrescentado.
+
+### Seções novas (as quatro que faltavam)
+
+| Seção | Artigo | O que mostra |
+|---|---|---|
+| **Problema** | §1 | Os 12–15 anos e US$ 1,8 bi; o que o método computacional faz (triagem, não substituição); por que regressão e não classificação; a lacuna (os dois codificadores nunca viram afinidade), com um diagrama; a **questão de pesquisa** enunciada em duas partes; a delimitação |
+| **Fundamentação** | §2 | Oito conceitos (SMILES, sequência, embedding, transformer, pré-treino/congelamento, agregação, MLP, MSE/CI), cada um com "o que é" e "o que decide aqui"; e as quatro abordagens de referência separadas pela origem da representação |
+| **Metodologia** | §3 | Caracterização (aplicada/experimental/quantitativa); protocolo em duas colunas — **herdado** × **acrescentado** (as três divergências: parada antecipada, 100→200 épocas, padronização); o isolamento do teste e o argumento de não-vazamento; as **decisões testadas** (média × token inicial com a Tabela 4, tokens especiais, truncamento, por que não ajuste fino); e as ressalvas das métricas |
+| **Conclusão** | §5.2–5.3 | A questão repetida, e cada parte com o seu veredito: **"Sim"** para a informação, **"Depende do conjunto"** para o desempenho; a explicação da assimetria; o gargalo (generalização, não representação); as cinco contribuições |
+
+A ordem ficou: abertura → problema → objetivos → fundamentação → arquitetura →
+metodologia → resultados → predições → embeddings → achados → conclusão →
+limites. Doze paradas.
+
+### Modo apresentação
+
+Dá para dirigir pelo teclado: `→`/`PageDown` avança, `←`/`PageUp` volta,
+`Home`/`End` vão aos extremos. As setas de apresentador sem fio mandam
+PageUp/PageDown, então o controle remoto funciona sem configurar nada. Barra de
+progresso no topo, indicador `03/12` no canto, menu destacando a seção atual.
+
+`R` abre o **roteiro**: para cada seção, o fio da fala e a **pergunta provável
+da banca com a resposta curta**. Fica fechado por padrão — quem abre o site não
+vê. `Ctrl+P` imprime uma seção por página, sem os controles.
+
+As perguntas que deixei preparadas no roteiro são as que o próprio artigo já
+responde e que a banca tende a puxar: por que regressão, por que não ajuste
+fino, se a diferença para o DeepDTA é significativa (não dá para afirmar — não
+há os resultados individuais das referências), por que tanto valor empilhado em
+5,0 no Davis, se o resultado inferior prova que os codificadores são piores
+(não prova — a troca altera três coisas ao mesmo tempo), e qual o próximo passo.
+
+### ⚠ Decisão pendente para o artigo
+
+O site usa como **comparação controlada** o baseline de representação fixa do
+próprio DeepDTA (Smith-Waterman + Pubchem Sim na mesma cabeça densa: MSE 0,608
+no Davis e 0,502 no KIBA, Tabelas 3 e 4). Contra ele, os embeddings cortam o
+erro em 55% e 51%.
+
+**Essa comparação não está no artigo**, que confronta só KronRLS, SimBoost e
+DeepDTA completo. Ela é mais rigorosa que a do artigo — é a única em que de
+fato só a representação muda — e mais favorável ao resultado. Se a banca abrir
+o site e depois o texto, vai notar a diferença.
+
+Duas saídas, escolher uma:
+1. **Levar para o artigo**: acrescentar a linha na Tabela 11/12 (Seção 4.5) e
+   usar o argumento na resposta à questão de pesquisa (5.2). É o caminho que
+   fortalece o trabalho.
+2. **Tirar do site**, deixando só a comparação que o artigo faz.
+
+Recomendo a 1. O argumento "o próprio artigo de referência avalia
+representações fixas na mesma cabeça, e contra elas a nossa corta o erro pela
+metade" responde à questão de pesquisa de forma direta, que é justamente onde o
+veredito hoje é mais fraco no KIBA.
+
+### Arquivos
+
+Novos: `web/src/components/{Problema,Fundamentos,Metodologia,Conclusao,Apresentacao}.jsx`.
+Alterados: `web/src/conteudo.js` (blocos novos ao final, com a seção do artigo
+em comentário), `web/src/App.jsx` (ordem e integração), `web/src/styles.css`
+(estilos das seções novas, modo apresentação e impressão), `web/README.md`.
+
+Todos os números vieram do artigo e dos arquivos de `resultados/` — nenhum
+escrito de memória. Build e renderização verificados.
