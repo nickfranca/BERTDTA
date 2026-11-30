@@ -1,0 +1,29 @@
+{
+  "dataset": "kiba",
+  "n_pares": 118254,
+  "dim_entrada": 1792,
+  "cabeca": "DeepDTA: 1024-1024-512-1, dropout 0.1, Adam, MSE",
+  "hiperparametros": {
+    "lr": 0.001,
+    "epocas_max": 200,
+    "lote": 256,
+    "paciencia": 10
+  },
+  "divisoes": "oficiais do DeepDTA (folds/setting1)",
+  "rodadas": [
+    {
+      "mse_treino": 0.1093,
+      "ci_treino": 0.8706,
+      "mse": 0.2424,
+      "ci": 0.808,
+      "melhor_epoca": 112,
+      "mse_validacao": 0.2387,
+      "fold_validacao": 4
+    }
+  ],
+  "mse_medio": 0.2424,
+  "ci_medio": 0.808,
+  "mse_desvio": null,
+  "ci_desvio": null,
+  "minutos": 2087.5
+}

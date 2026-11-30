@@ -204,8 +204,18 @@ def treina_uma_rodada(X, y, idx_treino, idx_val, idx_teste, verbose=True):
         pt = torch.cat([modelo(Xte[i:i + 4096].to(DEVICE)).cpu()
                         for i in range(0, len(Xte), 4096)]).numpy()
 
+    # erro no proprio treino, para diagnostico de sobreajuste (pedido pelo
+    # roteiro da secao 4). Calculado em modo eval, sem dropout.
+    with torch.no_grad():
+        ptr = torch.cat([modelo(Xtr[i:i + 4096].to(DEVICE)).cpu()
+                         for i in range(0, len(Xtr), 4096)]).numpy()
+    mse_treino = float(((ptr - ytr.numpy()) ** 2).mean())
+    ci_treino = concordance_index(ytr.numpy(), ptr)
+
     yte_np = yte.numpy()
     return {
+        "mse_treino": round(mse_treino, 4),
+        "ci_treino": round(ci_treino, 4),
         "mse": round(float(((pt - yte_np) ** 2).mean()), 4),
         "ci": round(concordance_index(yte_np, pt), 4),
         "melhor_epoca": melhor_epoca,
